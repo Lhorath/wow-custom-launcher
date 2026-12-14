@@ -32,9 +32,6 @@ namespace WoWLauncher
             Directory.SetCurrentDirectory(AppContext.BaseDirectory);
             playBtn.IsEnabled = false; // Disable during checks
 
-            // Load the breaking news page from the patch server.
-            breakingNewsBrowser.Navigate(new Uri("http://patch.worldofimmortality.com/launcher.html"));
-
             m_Updater = new UpdateController(this);
             m_Patcher = new PatchController(this);
             m_ServerCheck = new ServerCheck(this);
