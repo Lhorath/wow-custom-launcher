@@ -21,7 +21,7 @@
                     Background="{TemplateBinding Panel.Background}"
                     Name="border"
                     SnapsToDevicePixels="True">
-                        <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" Name="PART_ContentHost" Focusable="False" />
+                            <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" Name="PART_ContentHost" Focusable="False" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="UIElement.IsEnabled" Value="False">
@@ -116,7 +116,7 @@
             </Button.Background>
         </Button>
 
-        <Grid HorizontalAlignment="Left" Margin="80,475,0,0" VerticalAlignment="Top" Width="537" Height="28">
+        <Grid HorizontalAlignment="Left" Margin="80,476,0,0" VerticalAlignment="Top" Width="446" Height="27">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
@@ -141,7 +141,7 @@
         <ProgressBar x:Name="progressBar" HorizontalAlignment="Left" Height="42" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF06A4B0" BorderThickness="0,0,0,0" Background="#FF192D33"/>
         <Image HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/PatchBar.png"/>
 
-        <RichTextBox Margin="99,278,100,187" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" TextChanged="RichTextBox_TextChanged" >
+        <RichTextBox Margin="60,244,436,186" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" TextChanged="RichTextBox_TextChanged" >
             <FlowDocument>
                 <Paragraph TextAlignment="Center">
                     <Run Text="World of Immortality" FontSize="32" FontWeight="Bold" />
@@ -166,5 +166,18 @@
                 <ImageBrush ImageSource="/WoWLauncher;component/images/Close.png" Stretch="Uniform"/>
             </Button.Background>
         </Button>
+        <RichTextBox Margin="444,244,51,186" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" TextChanged="RichTextBox_TextChanged" >
+            <FlowDocument>
+                <Paragraph TextAlignment="Center">
+                    <Run Text="BREAKING NEWS" FontSize="32" FontWeight="Bold" />
+                </Paragraph>
+                <Paragraph TextAlignment="Center">
+                    <Run Text="REPLACE AL THIS WITH WEB CONTENT" FontSize="18"/>
+                </Paragraph>
+                <Paragraph TextAlignment="Center">
+                    <Run Text="Replace the Box"  FontSize="14"/>
+                </Paragraph>
+            </FlowDocument>
+        </RichTextBox>
     </Grid>
 </Window>
