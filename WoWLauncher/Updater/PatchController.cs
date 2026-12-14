@@ -1,252 +1,232 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Security.Cryptography;
-using System.Security.Policy;
 using System.Windows;
 
 namespace WoWLauncher.Patcher
 {
     /// <summary>
-    /// Responsible for downloading new patches
+    /// Downloads patch files while preserving their paths relative to the game directory.
     /// </summary>
     internal class PatchController
     {
-        // Reference parent window
-        private MainWindow m_WndRef;
-
-        // Data
+        private readonly MainWindow m_WndRef;
         private int m_PatchIndex;
         private bool m_Patching;
         private List<PatchData> m_Patches;
         private readonly Stopwatch m_DownloadStopWatch;
+        private WebClient? m_PatchListClient;
+        private WebClient? m_PatchClient;
 
-        // Textfile containing patches (seperated on each line, md5 checksum next to it, e.g: Patch-L.mpq 6fd76dec2bbca6b58c7dce68b497e2bf)
-        private string m_PatchListUri = "https://example.com/Patch/plist.txt";
-        // Folder containing the individual patches, as listed in the patch list file
-        private string m_PatchUri = "https://example.com/Patch/";
+        // Patch list and files are hosted beneath this directory.
+        private const string PatchBaseUri = "https://patch.worldofimmortality.com/Patch/";
+        private const string PatchListUri = PatchBaseUri + "plist.txt";
 
-        /*
-         * HOW TO ORGANIZE YOUR PATCH SERVER
-         * 
-         
-            patch-folder (e.g www.example.com/Patch/) 
-                |
-                |- Patch
-                    |--- plist.txt       <== your list of patch files (each filename on seperate line)
-                    |--- realm.txt       <== contains the IP address of your game server
-                    |--- update.txt      <== version number of latest launcher
-                    |--- client.zip      <== latest launcher files as zip
-            
-                    |--- Patch-4.MPQ     <== list of patch files, can be any name (for WoW must start with "Patch-"
-                    |--- Patch-C.MPQ         and filenames must not contain spaces
-                    |--- ... etc
-         
-         *
-         *
-         */
-
-        // Accessor
         public bool IsPatching { get { return m_Patching; } }
 
-        public PatchController(MainWindow _wndRef)
+        public PatchController(MainWindow wndRef)
         {
-            m_WndRef = _wndRef;
+            m_WndRef = wndRef;
             m_DownloadStopWatch = new Stopwatch();
             m_Patches = new List<PatchData>();
             m_PatchIndex = -1;
         }
 
         /// <summary>
-        /// Begins checking server for patch files.
+        /// Begins checking the server for patch files.
+        /// plist.txt format: relative/path/to/file [optional-md5-checksum]
+        /// Paths are relative to the patch server root and the game directory.
         /// </summary>
-        /// <param name="_init">Is this the beginning of the check?</param>
-        public void CheckPatch(bool _init = true)
+        public void CheckPatch(bool init = true)
         {
-            if (_init)
+            if (init)
             {
-                // Reset and hide the progress info
                 m_WndRef.progressInfo.IsEnabled = false;
                 m_WndRef.progressBar.Value = 0;
-
-                // Check if patch list exists
-                WebRequest request = WebRequest.Create(m_PatchListUri);
-                try
-                {
-                    HttpWebResponse response = (HttpWebResponse)request.GetResponse();
-                }
-                catch
-                {
-                    // Reset various controls and stop
-                    m_WndRef.progressBar.Value = 100;
-                    m_WndRef.playBtn.IsEnabled = true;
-                    m_WndRef.progressInfo.Visibility = Visibility.Visible;
-                    m_WndRef.progressInfo.Content = "Unable to download patch list!";
-                    m_DownloadStopWatch.Reset();
-                    return;
-                }
-
-                // Update texts
                 m_WndRef.progressInfo.Visibility = Visibility.Visible;
                 m_WndRef.progressInfo.Content = "Getting patch list...";
 
-                // Prepare folders
-                if (!Directory.Exists("Cache/L"))
-                    Directory.CreateDirectory("Cache/L");
-                if (File.Exists("Cache/L/plist.txt"))
-                    File.Delete("Cache/L/plist.txt");
+                Directory.CreateDirectory("Cache/L");
+                string localList = "Cache/L/plist.txt";
+                if (File.Exists(localList))
+                    File.Delete(localList);
 
-                // Begin downloading patch list
-                using (WebClient wc = new WebClient())
+                m_PatchListClient?.Dispose();
+                m_PatchListClient = new WebClient();
+                m_PatchListClient.DownloadFileCompleted += patch_DonePatchListAsync;
+
+                try
                 {
-                    wc.DownloadFileAsync(
-                        new Uri(m_PatchListUri),
-                        "Cache/L/plist.txt"
-                    );
-                    wc.DownloadFileCompleted += patch_DonePatchListAsync;
+                    m_PatchListClient.DownloadFileAsync(new Uri(PatchListUri), localList);
+                }
+                catch (Exception ex)
+                {
+                    HandlePatchListFailure(ex);
                 }
                 return;
             }
 
-            // Check if file was placed correctly
-            if (File.Exists("Cache/L/plist.txt"))
+            string patchListPath = "Cache/L/plist.txt";
+            if (!File.Exists(patchListPath))
             {
-                // Check if there's any patches available
-                m_Patches = PreparePatchList(File.ReadLines("Cache/L/plist.txt"));
-                if (m_Patches.Count > 0)
-                {
-                    // Prepare game data folder
-                    if (!Directory.Exists("Data"))
-                        Directory.CreateDirectory("Data");
-
-                    // Check for incomplete data
-                    if (File.Exists("Cache/L/patching"))
-                    {
-                        string _incomplete = File.ReadAllText("Cache/L/patching");
-
-                        // Remove incomplete patch files so we can download again
-                        if (File.Exists($"Data/{_incomplete}"))
-                            File.Delete($"Data/{_incomplete}");
-                    }
-
-                    // Begin the patch, start with first line
-                    m_PatchIndex = 0;
-                    m_WndRef.progressInfo.Content = "0% (Patch ?/?, downloaded 0/0 MB at 0 Mb/s)";
-                    // Create recovery flag
-                    File.WriteAllText("Cache/L/patching", m_Patches[m_PatchIndex].Filename);
-                    // Begin patching
-                    m_Patching = true;
-                    DownloadPatch(m_PatchIndex);
-                }
-                else
-                {
-                    // Finish up and return control
-                    FinishPatch();
-                }
+                FinishPatch();
+                return;
             }
+
+            try
+            {
+                m_Patches = PreparePatchList(File.ReadLines(patchListPath));
+            }
+            catch (Exception ex)
+            {
+                m_WndRef.progressInfo.Content = $"Invalid patch list: {ex.Message}";
+                FinishPatch();
+                return;
+            }
+
+            if (m_Patches.Count == 0)
+            {
+                FinishPatch();
+                return;
+            }
+
+            Directory.CreateDirectory("Cache/L");
+            m_PatchIndex = 0;
+            m_WndRef.progressInfo.Content = $"0% (Patch 1/{m_Patches.Count})";
+            m_Patching = true;
+            DownloadPatch(m_PatchIndex);
         }
 
-        /// <summary>
-        /// Create patch list
-        /// </summary>
-        /// <param name="_list">Raw patch list</param>
-        /// <returns>Organized patch data structre</returns>
-        private List<PatchData> PreparePatchList(IEnumerable<string> _list)
+        private List<PatchData> PreparePatchList(IEnumerable<string> lines)
         {
-            m_Patches = new List<PatchData>();
-            foreach (string _patch in _list)
+            List<PatchData> patches = new List<PatchData>();
+
+            foreach (string rawLine in lines)
             {
-                string[] _data = _patch.Split(' ');
-                m_Patches.Add(new PatchData()
+                string line = rawLine.Trim();
+                if (line.Length == 0 || line.StartsWith("#"))
+                    continue;
+
+                string[] parts = line.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+                string filename = parts[0].Replace('\\', '/').TrimStart('/');
+
+                // Only allow paths inside the game directory; reject traversal and absolute URLs.
+                if (filename.Contains(":") || filename.Split('/').Any(segment => segment == "..") ||
+                    filename.Split('/').Any(segment => segment == ".") ||
+                    !(filename.StartsWith("Data/", StringComparison.OrdinalIgnoreCase)))
                 {
-                    Filename = _data[0],
-                    Checksum = _data[1]
-                });
+                    throw new InvalidDataException($"Unsupported patch path: {parts[0]}");
+                }
+
+                string checksum = parts.Length > 1 ? parts[1].Trim().ToLowerInvariant() : string.Empty;
+                if (checksum.Length > 0 &&
+                    (checksum.Length != 32 || !checksum.All(Uri.IsHexDigit)))
+                {
+                    throw new InvalidDataException($"Invalid MD5 checksum for {filename}");
+                }
+
+                patches.Add(new PatchData { Filename = filename, Checksum = checksum });
             }
-            return m_Patches;
+
+            return patches;
         }
 
-        /// <summary>
-        /// The patch was downloaded, check remaining patches.
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void patch_DonePatchListAsync(object? sender, AsyncCompletedEventArgs e)
         {
+            m_PatchListClient?.Dispose();
+            m_PatchListClient = null;
+
+            if (e.Cancelled || e.Error != null)
+            {
+                HandlePatchListFailure(e.Error);
+                return;
+            }
+
             CheckPatch(false);
         }
 
-        /// <summary>
-        /// Download patch at given index
-        /// </summary>
-        /// <param name="_index">Patch index from patch list</param>
-        private void DownloadPatch(int _index)
+        private void HandlePatchListFailure(Exception? error)
         {
-            // Check if this patch was already downloaded previously
-            if (File.Exists($"Data/{m_Patches[m_PatchIndex]}"))
-            {
-                // Calculate hash of local downloaded patch
-                string _localHash = string.Empty;
-                using (MD5 _crypto = MD5.Create())
-                {
-                    using FileStream stream = File.OpenRead($"Data/{m_Patches[m_PatchIndex]}");
-                    _localHash = BitConverter.ToString(_crypto.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
-                }
+            m_PatchListClient?.Dispose();
+            m_PatchListClient = null;
+            m_WndRef.progressBar.Value = 100;
+            m_WndRef.playBtn.IsEnabled = true;
+            m_WndRef.progressInfo.Visibility = Visibility.Visible;
+            m_WndRef.progressInfo.Content = "Unable to download patch list!";
+            m_DownloadStopWatch.Reset();
+        }
 
-                // Compare checksums and skip patch if it matches (no changes)
-                if (_localHash.Equals(m_Patches[m_PatchIndex].Checksum))
+        private void DownloadPatch(int index)
+        {
+            if (index < 0 || index >= m_Patches.Count)
+            {
+                FinishPatch();
+                return;
+            }
+
+            PatchData patch = m_Patches[index];
+            string localPath = patch.Filename.Replace('/', Path.DirectorySeparatorChar);
+            string localDirectory = Path.GetDirectoryName(localPath) ?? "Data";
+            Directory.CreateDirectory(localDirectory);
+
+            // If a checksum is supplied, skip the download when the local file matches.
+            if (patch.Checksum.Length > 0 && File.Exists(localPath))
+            {
+                using MD5 md5 = MD5.Create();
+                using FileStream stream = File.OpenRead(localPath);
+                string localHash = BitConverter.ToString(md5.ComputeHash(stream))
+                    .Replace("-", "").ToLowerInvariant();
+
+                if (localHash.Equals(patch.Checksum, StringComparison.OrdinalIgnoreCase))
                 {
-                    // Continue with next patch
                     m_PatchIndex++;
                     if (m_PatchIndex >= m_Patches.Count)
-                        FinishPatch(); // finish if nothing left
+                        FinishPatch();
                     else
                         DownloadPatch(m_PatchIndex);
                     return;
                 }
             }
 
-            // Check if the given patch actually exists on server?
-            string url = $"{m_PatchUri}{m_Patches[m_PatchIndex]}";
-            WebRequest request = WebRequest.Create(url);
+            string patchUrl = PatchBaseUri + string.Join("/",
+                patch.Filename.Split('/').Select(Uri.EscapeDataString));
+
+            m_WndRef.progressInfo.Content = $"Downloading {patch.Filename}...";
+            m_PatchClient?.Dispose();
+            m_PatchClient = new WebClient();
+            m_PatchClient.DownloadProgressChanged += patch_GetPatchesAsync;
+            m_PatchClient.DownloadFileCompleted += patch_DonePatchesAsync;
+
+            File.WriteAllText("Cache/L/patching", patch.Filename);
+            m_DownloadStopWatch.Restart();
+
             try
             {
-                HttpWebResponse response = (HttpWebResponse)request.GetResponse();
+                m_PatchClient.DownloadFileAsync(new Uri(patchUrl), localPath);
             }
-            catch
+            catch (Exception ex)
             {
-                // Stop process.
+                m_WndRef.progressInfo.Content = $"Unable to download {patch.Filename}: {ex.Message}";
+                FinishPatch();
+            }
+        }
+
+        private void patch_DonePatchesAsync(object? sender, AsyncCompletedEventArgs e)
+        {
+            m_PatchClient?.Dispose();
+            m_PatchClient = null;
+
+            if (e.Cancelled || e.Error != null)
+            {
+                m_WndRef.progressInfo.Content = $"Patch download failed: {e.Error?.Message ?? "cancelled"}";
                 FinishPatch();
                 return;
             }
 
-            // Update recovery flag
-            File.WriteAllText("Cache/L/patching", m_Patches[m_PatchIndex].Filename);
-
-            // Patch it in
-            using (WebClient wc = new())
-            {
-                wc.DownloadProgressChanged += patch_GetPatchesAsync;
-                wc.DownloadFileAsync(
-                    new Uri($"{m_PatchUri}{m_Patches[m_PatchIndex]}"),
-                    $"Data/{m_Patches[m_PatchIndex]}"
-                );
-                wc.DownloadFileCompleted += patch_DonePatchesAsync;
-                m_DownloadStopWatch.Reset();
-                m_DownloadStopWatch.Start();
-            }
-        }
-
-        /// <summary>
-        /// Completed patch, check for next.
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void patch_DonePatchesAsync(object? sender, AsyncCompletedEventArgs e)
-        {
             m_PatchIndex++;
             if (m_PatchIndex >= m_Patches.Count)
                 FinishPatch();
@@ -254,43 +234,36 @@ namespace WoWLauncher.Patcher
                 DownloadPatch(m_PatchIndex);
         }
 
-        /// <summary>
-        /// Finish patching process and return control.
-        /// </summary>
         private void FinishPatch()
         {
-            // Reset visual elements
+            m_PatchClient?.Dispose();
+            m_PatchClient = null;
+
             m_WndRef.progressBar.Value = 100;
             m_WndRef.playBtn.IsEnabled = true;
             m_WndRef.progressInfo.Visibility = Visibility.Hidden;
 
-            // Reset download data and flags
             m_Patching = false;
             m_PatchIndex = -1;
             m_Patches.Clear();
             m_DownloadStopWatch.Reset();
 
-            // Clean up folders
             if (File.Exists("Cache/L/patching"))
                 File.Delete("Cache/L/patching");
             if (File.Exists("Cache/L/plist.txt"))
                 File.Delete("Cache/L/plist.txt");
         }
 
-        /// <summary>
-        /// Update download progress of current patch.
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void patch_GetPatchesAsync(object sender, DownloadProgressChangedEventArgs e)
+        private void patch_GetPatchesAsync(object? sender, DownloadProgressChangedEventArgs e)
         {
-            m_WndRef.progressInfo.Content = $"{e.ProgressPercentage}% (Patch {m_PatchIndex + 1}/{m_Patches.Count}, downloaded {e.BytesReceived / 1024f / 1024f:0.0}/{e.TotalBytesToReceive / 1024f / 1024f:0.0} MB at {(e.BytesReceived / 1024f / 1024f / m_DownloadStopWatch.Elapsed.TotalSeconds).ToString("0.0")} Mb/s)";
+            double seconds = Math.Max(m_DownloadStopWatch.Elapsed.TotalSeconds, 0.1);
+            m_WndRef.progressInfo.Content =
+                $"{e.ProgressPercentage}% (Patch {m_PatchIndex + 1}/{m_Patches.Count}, downloaded " +
+                $"{e.BytesReceived / 1024f / 1024f:0.0}/{e.TotalBytesToReceive / 1024f / 1024f:0.0} MB at " +
+                $"{(e.BytesReceived / 1024f / 1024f / seconds):0.0} MB/s)";
             m_WndRef.progressBar.Value = e.ProgressPercentage;
         }
 
-        /// <summary>
-        /// Data structure for each patch file
-        /// </summary>
         private struct PatchData
         {
             public string Filename;
