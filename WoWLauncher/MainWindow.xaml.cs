@@ -7,9 +7,6 @@ using System.IO;
 using System.Net;
 using System.Net.Sockets;
 using System.Reflection;
-using System.Security.Cryptography;
-using System.Security.Policy;
-using System.Threading;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
@@ -42,9 +39,9 @@ namespace WoWLauncher
             m_ServerCheck = new ServerCheck(this);
 
             // Check launcher update
-            m_Updater.CheckForUpdates();
-            // Update server address
-            m_Updater.RetrieveRealmIP();
+            _ = m_Updater.CheckForUpdatesAsync();
+            // Update server address without blocking the UI thread.
+            _ = m_Updater.RetrieveRealmIPAsync();
 
 #if !DEBUG
             // While debugging, we don't need to check this...
