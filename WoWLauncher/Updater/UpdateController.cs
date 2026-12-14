@@ -1,209 +1,178 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.IO;
-using System.Net;
+using System.Net.Http;
 using System.Reflection;
+using System.Security.Cryptography;
+using System.Threading.Tasks;
 using System.Windows;
 
 namespace WoWLauncher.Updater
 {
     /// <summary>
-    /// Responsible for updating the launcher itself
+    /// Checks for launcher updates and hands off replacement to a temporary updater.
     /// </summary>
-    internal class UpdateController
+    internal sealed class UpdateController
     {
-        // Reference parent window
-        private MainWindow m_WndRef;
+        private const string LauncherBaseUrl = "https://patch.worldofimmortality.com/Patch/Launcher/";
+        private const string VersionManifestUrl = LauncherBaseUrl + "version.txt";
+        private const string LauncherDownloadUrl = LauncherBaseUrl + "WoWLauncher.exe";
+        private const string UpdaterDownloadUrl = LauncherBaseUrl + "WoWLauncher.Updater.exe";
+        private const string RealmAddressUrl = "https://patch.worldofimmortality.com/Patch/realm.txt";
 
-        // Data
-        private string m_RealmAddress;
+        private static readonly HttpClient Http = new HttpClient
+        {
+            Timeout = TimeSpan.FromSeconds(30)
+        };
+
+        private readonly MainWindow m_WndRef;
+        private string m_RealmAddress = "logon.worldofimmortality.com";
         private bool m_NeedsUpdate;
 
-        // Textfile containing version number of latest launcher (e.g 1.2) 
-        private string m_UpdateVersionUri = "https://example.com/Patch/update.txt";
-        private string m_ServerAddressUri = "https://example.com/Patch/realm.txt";
-        /*
-         * HOW TO ORGANIZE YOUR PATCH SERVER
-         * 
+        public bool NeedsUpdate => m_NeedsUpdate;
+        public string RealmAddress => m_RealmAddress;
 
-            patch-folder (e.g www.example.com/Patch/) 
-                |
-                |- Patch
-                    |--- plist.txt       <== your list of patch files (each filename on seperate line)
-                    |--- realm.txt       <== contains the IP address of your game server
-                    |--- update.txt      <== version number of latest launcher
-                    |--- client.zip      <== latest launcher files as zip
-
-                    |--- Patch-4.MPQ     <== list of patch files, can be any name (for WoW must start with "Patch-"
-                    |--- Patch-C.MPQ    
-                    |--- ... etc
-
-         *
-         *
-         */
-
-        // Accessor
-        public bool NeedsUpdate { get { return m_NeedsUpdate; } }
-        public string RealmAddress { get { return m_RealmAddress; } }
-
-        public UpdateController(MainWindow _wndRef)
+        public UpdateController(MainWindow wndRef)
         {
-            m_WndRef = _wndRef;
-            m_NeedsUpdate = false;
+            m_WndRef = wndRef;
         }
 
         /// <summary>
-        /// Begin checking for launcher updates.
+        /// Checks the remote manifest. Manifest format: version on line 1,
+        /// SHA-256 of WoWLauncher.exe on line 2.
         /// </summary>
-        public void CheckForUpdates()
+        public async Task CheckForUpdatesAsync()
         {
-            // Check if update file exists
-            string url = m_UpdateVersionUri;
-            WebRequest request = WebRequest.Create(url);
             try
             {
-                HttpWebResponse response = (HttpWebResponse)request.GetResponse();
-            }
-            catch
-            {
-                // Reset and continue business as usual
-                m_NeedsUpdate = false;
-                return;
-            }
+                string manifest = await Http.GetStringAsync(VersionManifestUrl);
+                string[] lines = manifest.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
 
-            // Begin downloading update info
-            using (WebClient wc = new())
-            {
-                wc.DownloadStringAsync(new Uri(m_UpdateVersionUri), "Cache/L/version.txt");
-                wc.DownloadStringCompleted += update_DoneRetrieveAsync;
-            }
-        }
-
-        /// <summary>
-        /// Retrieve latest game server address.
-        /// </summary>
-        public void RetrieveRealmIP()
-        {
-            // Set default and prepare folders
-            m_RealmAddress = "logon.worldofimmortality.com";
-            if (!Directory.Exists("Data/enUS"))
-                Directory.CreateDirectory("Data/enUS");
-
-            string url = m_ServerAddressUri;
-            WebRequest request = WebRequest.Create(url);
-            try
-            {
-                HttpWebResponse response = (HttpWebResponse)request.GetResponse();
-            }
-            catch
-            {
-                // No server file online, check if local file exists
-                if (File.Exists("Data/enUS/realmlist.wtf"))
+                if (lines.Length < 2 ||
+                    !Version.TryParse(lines[0].Trim(), out Version? onlineVersion) ||
+                    !IsSha256(lines[1].Trim()))
                 {
-                    // Read existing file and save it for this session
-                    string _realmd = File.ReadAllText("Data/enUS/realmlist.wtf");
-                    if (_realmd.Length > 0)
-                    {
-                        string[] _realmParts = _realmd.Split(' ');
-                        m_RealmAddress = _realmParts[2];
-                    }
+                    return;
                 }
-                else // create new dummy file if nothing else exists. Silly.
-                    File.WriteAllText("Data/enUS/realmlist.wtf", $"set realmlist {m_RealmAddress}");
 
-                return;
+                Version localVersion = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 0);
+                m_NeedsUpdate = onlineVersion > localVersion;
+
+                if (!m_NeedsUpdate)
+                    return;
+
+                MessageBoxResult choice = MessageBox.Show(
+                    m_WndRef,
+                    $"A new launcher version ({onlineVersion}) is available. Update now?",
+                    "Launcher update available",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Information,
+                    MessageBoxResult.Yes);
+
+                if (choice != MessageBoxResult.Yes)
+                    return;
+
+                await DownloadAndStartUpdaterAsync(lines[1].Trim());
             }
+            catch (Exception ex)
+            {
+                // An unavailable update server must not prevent the game launcher from opening.
+                Debug.WriteLine($"Launcher update check failed: {ex}");
+            }
+        }
 
-            // Update texts
+        private async Task DownloadAndStartUpdaterAsync(string expectedHash)
+        {
+            string tempDirectory = Path.Combine(Path.GetTempPath(), "WoILauncherUpdate");
+            Directory.CreateDirectory(tempDirectory);
+
+            string newLauncherPath = Path.Combine(tempDirectory, "WoWLauncher.new.exe");
+            string updaterPath = Path.Combine(tempDirectory, "WoWLauncher.Updater.exe");
+
             m_WndRef.progressInfo.Visibility = Visibility.Visible;
-            m_WndRef.progressInfo.Content = "Updating server IP...";
+            m_WndRef.progressInfo.Content = "Downloading launcher update...";
 
-            // Prepare folders
-            if (!Directory.Exists("Cache/L"))
-                Directory.CreateDirectory("Cache/L");
-            if (File.Exists("Cache/L/realm.txt"))
-                File.Delete("Cache/L/realm.txt");
+            byte[] launcherBytes = await Http.GetByteArrayAsync(LauncherDownloadUrl);
+            await File.WriteAllBytesAsync(newLauncherPath, launcherBytes);
 
-            // Begin downloading server address update
-            using (WebClient wc = new())
+            string actualHash;
+            using (SHA256 sha = SHA256.Create())
+            using (FileStream stream = File.OpenRead(newLauncherPath))
             {
-                wc.DownloadStringAsync(new Uri(m_ServerAddressUri), "Cache/L/realm.txt");
-                wc.DownloadStringCompleted += realm_DonePatchListAsync;
+                actualHash = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
             }
-            return;
+
+            if (!string.Equals(actualHash, expectedHash, StringComparison.OrdinalIgnoreCase))
+            {
+                File.Delete(newLauncherPath);
+                throw new InvalidDataException("The downloaded launcher failed SHA-256 verification.");
+            }
+
+            byte[] updaterBytes = await Http.GetByteArrayAsync(UpdaterDownloadUrl);
+            await File.WriteAllBytesAsync(updaterPath, updaterBytes);
+
+            string? currentExecutable = Process.GetCurrentProcess().MainModule?.FileName;
+            if (string.IsNullOrWhiteSpace(currentExecutable))
+                throw new InvalidOperationException("Unable to determine the current launcher executable path.");
+
+            ProcessStartInfo startInfo = new ProcessStartInfo(updaterPath)
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+            startInfo.ArgumentList.Add("--pid");
+            startInfo.ArgumentList.Add(Process.GetCurrentProcess().Id.ToString());
+            startInfo.ArgumentList.Add("--target");
+            startInfo.ArgumentList.Add(currentExecutable);
+            startInfo.ArgumentList.Add("--source");
+            startInfo.ArgumentList.Add(newLauncherPath);
+            startInfo.ArgumentList.Add("--sha256");
+            startInfo.ArgumentList.Add(expectedHash);
+
+            Process.Start(startInfo);
+            Application.Current.Shutdown();
         }
 
         /// <summary>
-        /// Completed server address update, apply.
+        /// Retrieves the realm address without blocking the UI thread.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void realm_DonePatchListAsync(object sender, DownloadStringCompletedEventArgs e)
+        public async Task RetrieveRealmIPAsync()
         {
-            File.WriteAllText("Data/enUS/realmlist.wtf", $"set realmlist {e.Result}");
-            if (File.Exists("Cache/L/realm.txt"))
-                File.Delete("Cache/L/realm.txt");
+            m_RealmAddress = "logon.worldofimmortality.com";
+
+            try
+            {
+                string address = (await Http.GetStringAsync(RealmAddressUrl)).Trim();
+                if (!string.IsNullOrWhiteSpace(address) && !address.Contains(" "))
+                    m_RealmAddress = address;
+
+                string realmFile = Path.Combine(AppContext.BaseDirectory, "Data", "enUS", "realmlist.wtf");
+                Directory.CreateDirectory(Path.GetDirectoryName(realmFile)!);
+                await File.WriteAllTextAsync(realmFile, $"set realmlist {m_RealmAddress}");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Realm address update failed: {ex}");
+
+                string realmFile = Path.Combine(AppContext.BaseDirectory, "Data", "enUS", "realmlist.wtf");
+                if (File.Exists(realmFile))
+                {
+                    string existing = (await File.ReadAllTextAsync(realmFile)).Trim();
+                    string[] parts = existing.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    if (parts.Length >= 3)
+                        m_RealmAddress = parts[2];
+                }
+                else
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(realmFile)!);
+                    await File.WriteAllTextAsync(realmFile, $"set realmlist {m_RealmAddress}");
+                }
+            }
         }
 
-        /// <summary>
-        /// Completed update download, check if it's newer
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void update_DoneRetrieveAsync(object sender, DownloadStringCompletedEventArgs e)
+        private static bool IsSha256(string value)
         {
-            // Store complete versions
-            string _onlineVersion = e.Result;
-            string _thisVersion = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "0.0";
-            // Split into important bits
-            string[] _onlineVersionParts = _onlineVersion.Split('.');
-            string[] _localVersionParts = _thisVersion.Split('.');
-
-            // This is a little silly, but it gets the job done
-            m_NeedsUpdate = false;
-            if (int.TryParse(_onlineVersionParts[0], out int _majorVersionOnline))
-            {
-                if (int.TryParse(_localVersionParts[0], out int _majorVersionLocal))
-                {
-                    // Major update, definitely update
-                    if (_majorVersionOnline > _majorVersionLocal)
-                        m_NeedsUpdate = true;
-
-                    // Same major version? Check for minor update
-                    if (_majorVersionOnline == _majorVersionLocal)
-                    {
-                        if (int.TryParse(_onlineVersionParts[1], out int _minorVersionOnline))
-                        {
-                            if (int.TryParse(_localVersionParts[1], out int _minorVersionLocal))
-                            {
-                                // Minor update, update anyway
-                                if (_minorVersionOnline > _minorVersionLocal)
-                                    m_NeedsUpdate = true;
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Actual update available, 
-            if (m_NeedsUpdate)
-            {
-                // Ask for installation
-                if (MessageBox.Show(m_WndRef, "The launcher has an update. Do you want to update now?", "Update available!", MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes, MessageBoxOptions.DefaultDesktopOnly) == MessageBoxResult.Yes)
-                {
-                    // Switch to updater software
-                    if (File.Exists("Updater.exe"))
-                    {
-                        Application.Current.Shutdown();
-                        Process.Start(new ProcessStartInfo("Updater.exe")
-                        {
-                            UseShellExecute = true
-                        });
-                    }
-                    else // uh-oh. Oh well.
-                        MessageBox.Show(m_WndRef, "The launcher has an update but the updater is missing.", "Updater missing!", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            }
+            return value.Length == 64 && value.All(Uri.IsHexDigit);
         }
     }
 }
