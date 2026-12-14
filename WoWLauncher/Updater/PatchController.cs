@@ -124,12 +124,23 @@ namespace WoWLauncher.Patcher
                     continue;
 
                 string[] parts = line.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
-                string filename = parts[0].Replace('\\', '/').TrimStart('/');
+                string filename = parts[0].Replace('\\', '/');
 
-                // Only allow paths inside the game directory; reject traversal and absolute URLs.
-                if (filename.Contains(":") || filename.Split('/').Any(segment => segment == "..") ||
-                    filename.Split('/').Any(segment => segment == ".") ||
-                    !(filename.StartsWith("Data/", StringComparison.OrdinalIgnoreCase)))
+                // The server stores patches beneath /Patch/, while the game stores them beneath /Data/.
+                // Accept both legacy names (Patch-4.MPQ) and explicit Data/ paths in the manifest,
+                // but never include the local Data/ directory in the remote URL.
+                if (filename.StartsWith("/", StringComparison.Ordinal) ||
+                    filename.Contains(":"))
+                {
+                    throw new InvalidDataException($"Unsupported patch path: {parts[0]}");
+                }
+
+                if (filename.StartsWith("Data/", StringComparison.OrdinalIgnoreCase))
+                    filename = filename.Substring(5);
+
+                string[] pathSegments = filename.Split('/');
+                if (string.IsNullOrWhiteSpace(filename) ||
+                    pathSegments.Any(segment => string.IsNullOrWhiteSpace(segment) || segment == "." || segment == ".."))
                 {
                     throw new InvalidDataException($"Unsupported patch path: {parts[0]}");
                 }
@@ -196,7 +207,8 @@ namespace WoWLauncher.Patcher
             }
 
             PatchData patch = m_Patches[index];
-            string localPath = patch.Filename.Replace('/', Path.DirectorySeparatorChar);
+            string relativePatchPath = patch.Filename.Replace('/', Path.DirectorySeparatorChar);
+            string localPath = Path.Combine("Data", relativePatchPath);
             string localDirectory = Path.GetDirectoryName(localPath) ?? "Data";
             Directory.CreateDirectory(localDirectory);
 
@@ -231,6 +243,7 @@ namespace WoWLauncher.Patcher
                 return;
             }
 
+            // Remote paths are relative to /Patch/, not /Patch/Data/.
             string patchUrl = PatchBaseUri + string.Join("/",
                 patch.Filename.Split('/').Select(Uri.EscapeDataString));
 
