@@ -15,9 +15,9 @@
     <Product>World of Immortality Launcher</Product>
     <Copyright>2009 - 2026 World of Immortality</Copyright>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.3.1.1</Version>
-    <AssemblyVersion>1.3.1.1</AssemblyVersion>
-    <FileVersion>1.3.1.1</FileVersion>
+    <Version>1.3.1.2</Version>
+    <AssemblyVersion>1.3.1.2</AssemblyVersion>
+    <FileVersion>1.3.1.2</FileVersion>
     <RepositoryUrl>https://github.com/Lhorath/wow-custom-launcher</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <IsPublishable>true</IsPublishable>
