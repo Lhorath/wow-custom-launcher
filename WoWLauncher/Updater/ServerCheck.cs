@@ -24,9 +24,9 @@ namespace WoWLauncher.Updater
         {
             m_WndRef = wndRef;
 
-            SetStatus(m_WndRef.authStatusIcon, m_WndRef.authStatusText, null);
-            SetStatus(m_WndRef.immortalityStatusIcon, m_WndRef.immortalityStatusText, null);
-            SetStatus(m_WndRef.furyStatusIcon, m_WndRef.furyStatusText, null);
+            SetStatus(m_WndRef.authStatusIcon, null);
+            SetStatus(m_WndRef.immortalityStatusIcon, null);
+            SetStatus(m_WndRef.furyStatusIcon, null);
 
             m_Timer = new DispatcherTimer
             {
@@ -53,9 +53,9 @@ namespace WoWLauncher.Updater
 
                 await Task.WhenAll(authCheck, immortalityCheck, furyCheck);
 
-                SetStatus(m_WndRef.authStatusIcon, m_WndRef.authStatusText, authCheck.Result);
-                SetStatus(m_WndRef.immortalityStatusIcon, m_WndRef.immortalityStatusText, immortalityCheck.Result);
-                SetStatus(m_WndRef.furyStatusIcon, m_WndRef.furyStatusText, furyCheck.Result);
+                SetStatus(m_WndRef.authStatusIcon, authCheck.Result);
+                SetStatus(m_WndRef.immortalityStatusIcon, immortalityCheck.Result);
+                SetStatus(m_WndRef.furyStatusIcon, furyCheck.Result);
             }
             finally
             {
@@ -78,7 +78,7 @@ namespace WoWLauncher.Updater
             }
         }
 
-        private static void SetStatus(Image icon, TextBlock text, bool? isOnline)
+        private static void SetStatus(Image icon, bool? isOnline)
         {
             string indicator = isOnline switch
             {
@@ -90,13 +90,6 @@ namespace WoWLauncher.Updater
             icon.Source = new BitmapImage(new Uri(
                 $"/WoWLauncher;component/images/{indicator}",
                 UriKind.Relative));
-
-            text.Text = isOnline switch
-            {
-                true => "Online",
-                false => "Offline",
-                _ => "Checking..."
-            };
         }
     }
 }
