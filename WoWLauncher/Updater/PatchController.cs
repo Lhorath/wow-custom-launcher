@@ -267,13 +267,19 @@ namespace WoWLauncher.Patcher
             m_PatchClient = null;
 
             m_WndRef.playBtn.IsEnabled = true;
-            m_WndRef.progressInfo.Visibility = Visibility.Hidden;
 
             if (!m_PatchFailed)
             {
+                m_WndRef.progressInfo.Visibility = Visibility.Hidden;
                 m_WndRef.progressBar.Visibility = Visibility.Collapsed;
                 m_WndRef.patchBarImage.Visibility = Visibility.Collapsed;
                 m_WndRef.gameUpToDateText.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                // Keep the failure message visible instead of displaying a false success state.
+                m_WndRef.progressInfo.Visibility = Visibility.Visible;
+                m_WndRef.gameUpToDateText.Visibility = Visibility.Collapsed;
             }
 
             m_Patching = false;
