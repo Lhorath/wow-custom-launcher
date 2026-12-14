@@ -73,7 +73,7 @@ Generate the hash after publishing:
 (Get-FileHash .\WoWLauncher\bin\Release\net6.0-windows\win-x64\publish\WoWLauncher.exe -Algorithm SHA256).Hash
 ```
 
-Upload the exact EXE whose hash is in `version.txt`. When releasing a future version, increment `Version`, `AssemblyVersion`, and `FileVersion` in `WoWLauncher.csproj`, publish again, upload both executables, and update the manifest. Upload the new EXEs before publishing the new manifest so clients never see a version whose files are not yet available.
+Upload the exact EXE whose hash is in `version.txt`. When releasing a future version, increment `Version`, `AssemblyVersion`, and `FileVersion` in both project files, publish again, upload both executables, and update the manifest. Upload the new EXEs before publishing the new manifest so clients never see a version whose files are not yet available.
 
 ## Update behavior
 
