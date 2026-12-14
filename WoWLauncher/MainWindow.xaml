@@ -166,18 +166,10 @@
                 <ImageBrush ImageSource="/WoWLauncher;component/images/Close.png" Stretch="Uniform"/>
             </Button.Background>
         </Button>
-        <RichTextBox Margin="444,244,51,186" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" TextChanged="RichTextBox_TextChanged" >
-            <FlowDocument>
-                <Paragraph TextAlignment="Center">
-                    <Run Text="BREAKING NEWS" FontSize="32" FontWeight="Bold" />
-                </Paragraph>
-                <Paragraph TextAlignment="Center">
-                    <Run Text="REPLACE AL THIS WITH WEB CONTENT" FontSize="18"/>
-                </Paragraph>
-                <Paragraph TextAlignment="Center">
-                    <Run Text="Replace the Box"  FontSize="14"/>
-                </Paragraph>
-            </FlowDocument>
-        </RichTextBox>
+        <WebBrowser x:Name="breakingNewsBrowser"
+                    Margin="444,244,51,186"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    />
     </Grid>
 </Window>
