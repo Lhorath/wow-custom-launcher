@@ -53,7 +53,8 @@ try {
             if ($content -notmatch $pattern) {
                 throw "Missing <$property> in $project"
             }
-            $content = [regex]::Replace($content, $pattern, ('$1' + $newVersionText + '$2'), 1)
+            $regex = [regex]::new($pattern)
+            $content = $regex.Replace($content, ('$1' + $newVersionText + '$2'), 1)
         }
         Set-Content -LiteralPath $project -Value $content -Encoding UTF8
     }
