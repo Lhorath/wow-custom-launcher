@@ -23,6 +23,8 @@ namespace WoWLauncher.Patcher
         private readonly Stopwatch m_DownloadStopWatch;
         private WebClient? m_PatchListClient;
         private WebClient? m_PatchClient;
+        private string m_CurrentPatchFilename = string.Empty;
+        private string m_CurrentPatchUrl = string.Empty;
 
         // Patch list and files are hosted beneath this directory.
         private const string PatchBaseUri = "https://patch.worldofimmortality.com/Patch/";
@@ -232,6 +234,9 @@ namespace WoWLauncher.Patcher
             string patchUrl = PatchBaseUri + string.Join("/",
                 patch.Filename.Split('/').Select(Uri.EscapeDataString));
 
+            m_CurrentPatchFilename = patch.Filename;
+            m_CurrentPatchUrl = patchUrl;
+
             m_WndRef.progressBar.Visibility = Visibility.Visible;
             m_WndRef.patchBarImage.Visibility = Visibility.Visible;
             m_WndRef.gameUpToDateText.Visibility = Visibility.Collapsed;
@@ -251,7 +256,7 @@ namespace WoWLauncher.Patcher
             catch (Exception ex)
             {
                 m_PatchFailed = true;
-                m_WndRef.progressInfo.Content = $"Unable to download {patch.Filename}: {ex.Message}";
+                m_WndRef.progressInfo.Content = FormatPatchDownloadError(ex, patch.Filename, patchUrl);
                 FinishPatch();
             }
         }
@@ -264,7 +269,9 @@ namespace WoWLauncher.Patcher
             if (e.Cancelled || e.Error != null)
             {
                 m_PatchFailed = true;
-                m_WndRef.progressInfo.Content = $"Patch download failed: {e.Error?.Message ?? "cancelled"}";
+                m_WndRef.progressInfo.Content = e.Error == null
+                    ? $"Patch download cancelled: {m_CurrentPatchFilename}\nURL: {m_CurrentPatchUrl}"
+                    : FormatPatchDownloadError(e.Error, m_CurrentPatchFilename, m_CurrentPatchUrl);
                 FinishPatch();
                 return;
             }
@@ -274,6 +281,20 @@ namespace WoWLauncher.Patcher
                 FinishPatch();
             else
                 DownloadPatch(m_PatchIndex);
+        }
+
+        private static string FormatPatchDownloadError(Exception error, string filename, string url)
+        {
+            string detail = error.Message;
+            if (error is WebException webException)
+            {
+                string status = webException.Status.ToString();
+                if (webException.Response is HttpWebResponse response)
+                    status += $" (HTTP {(int)response.StatusCode} {response.StatusDescription})";
+                detail = $"{status}: {webException.Message}";
+            }
+
+            return $"Patch download failed: {filename}\n{detail}\nURL: {url}";
         }
 
         private void FinishPatch()
