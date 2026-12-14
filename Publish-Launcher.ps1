@@ -92,8 +92,8 @@ try {
         }
     }
 
-    Copy-Item -LiteralPath $launcherOutput -Destination (Join-Path $goodToGo "WoWLauncher.exe") -Force
-    Copy-Item -LiteralPath $updaterOutput -Destination (Join-Path $goodToGo "WoWLauncher.Updater.exe") -Force
+    Move-Item -LiteralPath $launcherOutput -Destination (Join-Path $goodToGo "WoWLauncher.exe") -Force
+    Move-Item -LiteralPath $updaterOutput -Destination (Join-Path $goodToGo "WoWLauncher.Updater.exe") -Force
 
     $hash = (Get-FileHash -LiteralPath (Join-Path $goodToGo "WoWLauncher.exe") -Algorithm SHA256).Hash.ToUpperInvariant()
     @($newVersionText, $hash) | Set-Content -LiteralPath (Join-Path $goodToGo "version.txt") -Encoding ASCII
