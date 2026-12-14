@@ -151,12 +151,12 @@
                 <ImageBrush ImageSource="/WoWLauncher;component/images/Close.png" Stretch="Uniform"/>
             </Button.Background>
         </Button>
-        <Button x:Name="playBtn_Copy" Style="{DynamicResource PlayBtn}"  Content="Play" HorizontalAlignment="Left" Margin="164,0,0,0" VerticalAlignment="Center" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="playBtn_Click">
+        <Button x:Name="playBtn_Copy" Style="{DynamicResource PlayBtn}"  Content="DISCORD" HorizontalAlignment="Left" Margin="164,0,0,0" VerticalAlignment="Center" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="DiscordButton_Click">
             <Button.Background>
                 <ImageBrush ImageSource="/images/Button.png" Stretch="None"/>
             </Button.Background>
         </Button>
-        <Button x:Name="playBtn_Copy1" Style="{DynamicResource PlayBtn}"  Content="Play" HorizontalAlignment="Left" Margin="164,345,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="playBtn_Click">
+        <Button x:Name="playBtn_Copy1" Style="{DynamicResource PlayBtn}"  Content="VOTE" HorizontalAlignment="Left" Margin="164,345,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="VoteButton_Click">
             <Button.Background>
                 <ImageBrush ImageSource="/images/Button.png" Stretch="None"/>
             </Button.Background>
