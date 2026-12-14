@@ -121,22 +121,22 @@
         <ProgressBar x:Name="progressBar" HorizontalAlignment="Left" Height="42" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF06A4B0" BorderThickness="0,0,0,0" Background="#FF192D33"/>
         <Image HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/PatchBar.png"/>
 
-        <RichTextBox Margin="99,278,100,187" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" >
+        <RichTextBox Margin="99,278,100,187" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" TextChanged="RichTextBox_TextChanged" >
             <FlowDocument>
                 <Paragraph TextAlignment="Center">
-                    <Run Text="Welcome to some Private Server!" FontSize="32" FontWeight="Bold" />
+                    <Run Text="World of Immortality" FontSize="32" FontWeight="Bold" />
                 </Paragraph>
                 <Paragraph TextAlignment="Center">
                     <Run Text="In order to play, you must have an account on" FontSize="18"/>
                     <TextBlock>                
-                        <Hyperlink NavigateUri="https://example.com" FontSize="18" ToolTip="Some Company" Foreground="Cyan" RequestNavigate="Hyperlink_RequestNavigate" >
-                           https://example.com
+                        <Hyperlink NavigateUri="https://worldofimmortality.com" FontSize="18" ToolTip="Some Company" Foreground="Cyan" RequestNavigate="Hyperlink_RequestNavigate" >
+                           https://worldofimmortality.com
                         </Hyperlink>
                     </TextBlock>
                     <Run Text="."/>
                 </Paragraph>
                 <Paragraph TextAlignment="Center">
-                    <Run Text="For assistance, please reach out to someone else."  FontSize="14"/>
+                    <Run Text="For assistance, ask Lhorath on Discord"  FontSize="14"/>
                 </Paragraph>
             </FlowDocument>
         </RichTextBox>
