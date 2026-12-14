@@ -1,4 +1,4 @@
-# Publishes both launcher executables, increments the patch version,
+# Publishes both launcher executables using the version set in both project files,
 # generates the SHA-256 manifest, and stages release files in .\GOODTOGO.
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
@@ -31,11 +31,9 @@ if ($launcherVersion -ne $updaterVersion) {
     throw "Project versions do not match (launcher: $launcherVersion; updater: $updaterVersion). Align both project files before publishing."
 }
 
-# Automatically increment the revision so one script run creates the next release.
-$newVersion = [version]::new($launcherVersion.Major, $launcherVersion.Minor, $launcherVersion.Build, ($launcherVersion.Revision + 1))
-if ($launcherVersion.Revision -lt 0) {
-    $newVersion = [version]::new($launcherVersion.Major, $launcherVersion.Minor, ($launcherVersion.Build + 1), 0)
-}
+# Use the explicitly configured project version. This supports feature releases
+# (for example 1.3.0.0) without silently incrementing the revision.
+$newVersion = $launcherVersion
 $newVersionText = $newVersion.ToString(4)
 
 Write-Host ""
