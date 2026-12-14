@@ -15,7 +15,7 @@ namespace WoWLauncher.Updater
     /// </summary>
     internal sealed class UpdateController
     {
-        private const string LauncherBaseUrl = "https://patch.worldofimmortality.com/Patch/Launcher/";
+        private const string LauncherBaseUrl = "https://worldofimmortality.com/utility/downloads/Launcher/";
         private const string VersionManifestUrl = LauncherBaseUrl + "version.txt";
         private const string LauncherDownloadUrl = LauncherBaseUrl + "WoWLauncher.exe";
         private const string UpdaterDownloadUrl = LauncherBaseUrl + "WoWLauncher.Updater.exe";
