@@ -60,7 +60,8 @@ internal static class Program
                     $"/c timeout /t 2 /nobreak >nul & rmdir /s /q \"{updaterDirectory.TrimEnd(Path.DirectorySeparatorChar)}\"")
                 {
                     CreateNoWindow = true,
-                    UseShellExecute = false
+                    UseShellExecute = false,
+                    WorkingDirectory = Path.GetTempPath()
                 });
             }
             catch { }
