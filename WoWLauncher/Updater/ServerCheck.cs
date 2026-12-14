@@ -1,100 +1,102 @@
-﻿using System;
+using System;
 using System.Net.Sockets;
 using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
 namespace WoWLauncher.Updater
 {
     /// <summary>
-    /// Responsible for announcing server status.
+    /// Monitors the authentication server and both game realms independently.
     /// </summary>
     internal class ServerCheck
     {
-        // Reference parent window
-        private MainWindow m_WndRef;
+        private const string ServerHost = "logon.worldofimmortality.com";
+        private static readonly TimeSpan ConnectionTimeout = TimeSpan.FromSeconds(5);
 
-        // Data
-        private UpdateController m_UpdaterRef;
+        private readonly MainWindow m_WndRef;
+        private readonly DispatcherTimer m_Timer;
+        private bool m_IsChecking;
 
-        public ServerCheck(MainWindow _wndRef, ref UpdateController _updater)
+        public ServerCheck(MainWindow wndRef)
         {
-            m_WndRef = _wndRef;
+            m_WndRef = wndRef;
 
-            // Let's keep a reference to the updater for the server address
-            m_UpdaterRef = _updater;
+            SetStatus(m_WndRef.authStatusIcon, m_WndRef.authStatusText, null);
+            SetStatus(m_WndRef.immortalityStatusIcon, m_WndRef.immortalityStatusText, null);
+            SetStatus(m_WndRef.furyStatusIcon, m_WndRef.furyStatusText, null);
 
-            // Check server status every 1 minute
-            DispatcherTimer timer = new()
+            m_Timer = new DispatcherTimer
             {
-                Interval = TimeSpan.FromSeconds(60),
+                Interval = TimeSpan.FromSeconds(60)
             };
-            timer.Tick += CheckServerStatus;
-            timer.Start();
+            m_Timer.Tick += CheckServerStatus;
+            m_Timer.Start();
 
-            // Update status icons
-            m_WndRef.serverStatusIcon.Source = new BitmapImage(new Uri(@"/WoWLauncher;component/images/Indicator-Yellow.png", UriKind.Relative));
-            m_WndRef.serverStatus.Content = "Checking server status...";
-
-            // Begin checking immediately
-            CheckServerStatus(null, null);
+            CheckServerStatus(null, EventArgs.Empty);
         }
 
-        /// <summary>
-        /// Checks server status
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void CheckServerStatus(object? sender, EventArgs? e)
+        private async void CheckServerStatus(object? sender, EventArgs? e)
         {
-            bool _serverAvailable;
+            if (m_IsChecking)
+                return;
+
+            m_IsChecking = true;
 
             try
             {
-                // Create a simple TCP client to ping a port
-                using TcpClient _tcpClient = new TcpClient();
-                IAsyncResult _asyncConnectionResult = _tcpClient.BeginConnect(m_UpdaterRef.RealmAddress, 7002, null, null);
-                WaitHandle _asyncConnectionWaitHandle = _asyncConnectionResult.AsyncWaitHandle;
+                Task<bool> authCheck = IsPortOpenAsync(3724);
+                Task<bool> immortalityCheck = IsPortOpenAsync(7002);
+                Task<bool> furyCheck = IsPortOpenAsync(8085);
 
-                try
-                {
-                    // Allow to time-out after 5 seconds
-                    if (!_asyncConnectionWaitHandle.WaitOne(TimeSpan.FromMilliseconds(5000), false))
-                    {
-                        _tcpClient.EndConnect(_asyncConnectionResult);
-                        _tcpClient.Close();
-                        throw new SocketException();
-                    }
+                await Task.WhenAll(authCheck, immortalityCheck, furyCheck);
 
-                    // Looks like there's response. The server is alive!
-                    _serverAvailable = true;
-                    _tcpClient.EndConnect(_asyncConnectionResult);
-                }
-                finally
-                {
-                    // Regardless of response, we'll stop connection
-                    _asyncConnectionWaitHandle.Close();
-                }
+                SetStatus(m_WndRef.authStatusIcon, m_WndRef.authStatusText, authCheck.Result);
+                SetStatus(m_WndRef.immortalityStatusIcon, m_WndRef.immortalityStatusText, immortalityCheck.Result);
+                SetStatus(m_WndRef.furyStatusIcon, m_WndRef.furyStatusText, furyCheck.Result);
+            }
+            finally
+            {
+                m_IsChecking = false;
+            }
+        }
+
+        private static async Task<bool> IsPortOpenAsync(int port)
+        {
+            try
+            {
+                using TcpClient client = new TcpClient();
+                using CancellationTokenSource timeout = new CancellationTokenSource(ConnectionTimeout);
+                await client.ConnectAsync(ServerHost, port, timeout.Token);
+                return client.Connected;
             }
             catch
             {
-                // Some kind of error prevents us, we'll assume it's inaccessible
-                _serverAvailable = false;
+                return false;
             }
+        }
 
-            // Update texts and graphics
-            if (_serverAvailable)
+        private static void SetStatus(Image icon, TextBlock text, bool? isOnline)
+        {
+            string indicator = isOnline switch
             {
-                m_WndRef.serverStatusIcon.Source = new BitmapImage(new Uri(@"/WoWLauncher;component/images/Indicator-Green.png", UriKind.Relative));
-                m_WndRef.serverStatus.Content = "Server online!";
-                // we don't enable play button here as patcher may still be active, it will enable it elsewhere 
-            }
-            else
+                true => "Indicator-Green.png",
+                false => "Indicator-Red.png",
+                _ => "Indicator-Yellow.png"
+            };
+
+            icon.Source = new BitmapImage(new Uri(
+                $"/WoWLauncher;component/images/{indicator}",
+                UriKind.Relative));
+
+            text.Text = isOnline switch
             {
-                m_WndRef.serverStatusIcon.Source = new BitmapImage(new Uri(@"/WoWLauncher;component/images/Indicator-Red.png", UriKind.Relative));
-                m_WndRef.serverStatus.Content = "Server offline.";
-                m_WndRef.playBtn.IsEnabled = false;
-            }
+                true => "Online",
+                false => "Offline",
+                _ => "Checking..."
+            };
         }
     }
 }
