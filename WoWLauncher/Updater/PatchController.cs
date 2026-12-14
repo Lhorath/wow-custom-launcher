@@ -241,8 +241,9 @@ namespace WoWLauncher.Patcher
                 return;
             }
 
-            // Remote paths are relative to /Patch/, not /Patch/Data/.
-            string patchUrl = PatchBaseUri + string.Join("/",
+            // The manifest paths are installed beneath the game's Data directory and
+            // hosted beneath /Patch/Data/ on the patch server.
+            string patchUrl = PatchBaseUri + "Data/" + string.Join("/",
                 patch.Filename.Split('/').Select(Uri.EscapeDataString));
 
             m_CurrentPatchFilename = patch.Filename;
