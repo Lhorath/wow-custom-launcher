@@ -136,23 +136,13 @@
         <Image x:Name="patchBarImage" HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/PatchBar.png" Visibility="Collapsed"/>
         <TextBlock x:Name="gameUpToDateText" Text="Your Game is Up to Date" HorizontalAlignment="Left" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Height="42" Padding="0,10,0,0" Foreground="#FF4ABDE4" FontFamily="Californian FB" FontSize="22" FontWeight="Bold" TextAlignment="Center" Visibility="Collapsed"/>
 
-        <RichTextBox Margin="60,244,436,186" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" TextChanged="RichTextBox_TextChanged" >
+        <RichTextBox Margin="60,244,436,348" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" TextChanged="RichTextBox_TextChanged" >
             <FlowDocument>
                 <Paragraph TextAlignment="Center">
-                    <Run Text="World of Immortality" FontSize="32" FontWeight="Bold" />
+                    <Run Text="Community " FontSize="32" FontWeight="Bold" />
                 </Paragraph>
-                <Paragraph TextAlignment="Center">
-                    <Run Text="In order to play, you must have an account on" FontSize="18"/>
-                    <TextBlock>                
-                        <Hyperlink NavigateUri="https://worldofimmortality.com" FontSize="18" ToolTip="Some Company" Foreground="Cyan" RequestNavigate="Hyperlink_RequestNavigate" >
-                           https://worldofimmortality.com
-                        </Hyperlink>
-                    </TextBlock>
-                    <Run Text="."/>
-                </Paragraph>
-                <Paragraph TextAlignment="Center">
-                    <Run Text="For assistance, ask Lhorath on Discord"  FontSize="14"/>
-                </Paragraph>
+
+
             </FlowDocument>
         </RichTextBox>
         <Label x:Name="progressInfo" Content="0% (Downloaded 0/0 MB, 0 Mb/s)" HorizontalAlignment="Left" Margin="80,564,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF4ABDE4" FontFamily="Californian FB" Visibility="Hidden"/>
@@ -161,10 +151,15 @@
                 <ImageBrush ImageSource="/WoWLauncher;component/images/Close.png" Stretch="Uniform"/>
             </Button.Background>
         </Button>
-        <WebBrowser x:Name="breakingNewsBrowser"
-                    Margin="444,244,51,186"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    />
+        <Button x:Name="playBtn_Copy" Style="{DynamicResource PlayBtn}"  Content="Play" HorizontalAlignment="Left" Margin="164,0,0,0" VerticalAlignment="Center" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="playBtn_Click">
+            <Button.Background>
+                <ImageBrush ImageSource="/images/Button.png" Stretch="None"/>
+            </Button.Background>
+        </Button>
+        <Button x:Name="playBtn_Copy1" Style="{DynamicResource PlayBtn}"  Content="Play" HorizontalAlignment="Left" Margin="164,345,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="playBtn_Click">
+            <Button.Background>
+                <ImageBrush ImageSource="/images/Button.png" Stretch="None"/>
+            </Button.Background>
+        </Button>
     </Grid>
 </Window>
