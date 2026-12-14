@@ -116,8 +116,31 @@
             </Button.Background>
         </Button>
 
-        <Image x:Name="serverStatusIcon" HorizontalAlignment="Left" Height="20" Margin="80,480,0,0" VerticalAlignment="Top" Width="22" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
-        <Label x:Name="serverStatus" Content="Checking server status..." HorizontalAlignment="Left" Margin="99,473,0,0" VerticalAlignment="Top" Width="249" FontSize="20" FontWeight="Bold" Foreground="White" FontFamily="Californian FB"/>
+        <Grid HorizontalAlignment="Left" Margin="80,475,0,0" VerticalAlignment="Top" Width="537" Height="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <Image x:Name="authStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
+                <TextBlock x:Name="authStatusText" Text="Checking..." Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+                <TextBlock Text=" Auth" Margin="4,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Image x:Name="immortalityStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
+                <TextBlock x:Name="immortalityStatusText" Text="Checking..." Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+                <TextBlock Text=" 10x" Margin="4,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <Image x:Name="furyStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
+                <TextBlock x:Name="furyStatusText" Text="Checking..." Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+                <TextBlock Text=" Fury" Margin="4,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+            </StackPanel>
+        </Grid>
         <ProgressBar x:Name="progressBar" HorizontalAlignment="Left" Height="42" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF06A4B0" BorderThickness="0,0,0,0" Background="#FF192D33"/>
         <Image HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/PatchBar.png"/>
 
