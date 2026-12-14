@@ -125,20 +125,17 @@
 
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                 <Image x:Name="authStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
-                <TextBlock x:Name="authStatusText" Text="Checking..." Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
-                <TextBlock Text=" Auth" Margin="4,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+                <TextBlock Text="Authserver" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                 <Image x:Name="immortalityStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
-                <TextBlock x:Name="immortalityStatusText" Text="Checking..." Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
-                <TextBlock Text=" 10x" Margin="4,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+                <TextBlock Text="Immortality (10x)" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
             </StackPanel>
 
             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                 <Image x:Name="furyStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
-                <TextBlock x:Name="furyStatusText" Text="Checking..." Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
-                <TextBlock Text=" Fury" Margin="4,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+                <TextBlock Text="Fury (3x)" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
             </StackPanel>
         </Grid>
         <ProgressBar x:Name="progressBar" HorizontalAlignment="Left" Height="42" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF06A4B0" BorderThickness="0,0,0,0" Background="#FF192D33"/>
