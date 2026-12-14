@@ -126,15 +126,13 @@ namespace WoWLauncher.Patcher
                 string[] parts = line.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
                 string filename = parts[0].Replace('\\', '/');
 
-                // The server stores patches beneath /Patch/, while the game stores them beneath /Data/.
-                // Accept both legacy names (Patch-4.MPQ) and explicit Data/ paths in the manifest,
-                // but never include the local Data/ directory in the remote URL.
-                if (filename.StartsWith("/", StringComparison.Ordinal) ||
-                    filename.Contains(":"))
-                {
+                // Manifest paths may be written as /data/file, Data/file, or file.
+                // Normalize these to a path relative to the patch server's /Patch/ root
+                // and the game's local Data directory.
+                if (filename.Contains(":") || filename.StartsWith("//", StringComparison.Ordinal))
                     throw new InvalidDataException($"Unsupported patch path: {parts[0]}");
-                }
 
+                filename = filename.TrimStart('/');
                 if (filename.StartsWith("Data/", StringComparison.OrdinalIgnoreCase))
                     filename = filename.Substring(5);
 
