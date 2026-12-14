@@ -29,6 +29,7 @@ namespace WoWLauncher
         public MainWindow()
         {
             InitializeComponent();
+            Directory.SetCurrentDirectory(AppContext.BaseDirectory);
             playBtn.IsEnabled = false; // Disable during checks
 
             // Load the breaking news page from the patch server.
