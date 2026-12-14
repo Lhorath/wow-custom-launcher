@@ -7,19 +7,28 @@
     <UseWPF>true</UseWPF>
     <Title>World of Warcraft Launcher</Title>
     <Authors>Private Server Host</Authors>
-    <Company>Private Server Company</Company>
-    <PackageProjectUrl></PackageProjectUrl>
-    <PackageIcon>app.png</PackageIcon>
+    <Company>World of Immortality</Company>
     <ProduceReferenceAssembly>False</ProduceReferenceAssembly>
     <ApplicationIcon>wow_app.ico</ApplicationIcon>
-    <AssemblyName>$(MSBuildProjectName)</AssemblyName>
-    <IsPublishable>False</IsPublishable>
-    <Product>Launcher</Product>
+    <AssemblyName>WoWLauncher</AssemblyName>
+    <Product>World of Immortality Launcher</Product>
     <Copyright>Games by Lance 2022</Copyright>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.1</Version>
-    <RepositoryUrl>https://github.com/gslance/wow-custom-launcher</RepositoryUrl>
+    <Version>1.2.0.0</Version>
+    <AssemblyVersion>1.2.0.0</AssemblyVersion>
+    <FileVersion>1.2.0.0</FileVersion>
+    <RepositoryUrl>https://github.com/Lhorath/wow-custom-launcher</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
+    <IsPublishable>true</IsPublishable>
+  </PropertyGroup>
+
+  <!-- Publish the end-user launcher as one self-contained Windows x64 executable. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -50,42 +59,18 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="images\Button-Click.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="images\Button-Disabled.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="images\Button-Hover.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="images\Button.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="images\Close-Click.PNG">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="images\Close-Hover.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="images\Close.PNG">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="images\Indicator-Green.PNG">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="images\Indicator-Red.PNG">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="images\Indicator-Yellow.PNG">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="images\PatchBar.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="images\Window.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
+    <Resource Include="images\Button-Click.png" />
+    <Resource Include="images\Button-Disabled.png" />
+    <Resource Include="images\Button-Hover.png" />
+    <Resource Include="images\Button.png" />
+    <Resource Include="images\Close-Click.PNG" />
+    <Resource Include="images\Close-Hover.png" />
+    <Resource Include="images\Close.PNG" />
+    <Resource Include="images\Indicator-Green.PNG" />
+    <Resource Include="images\Indicator-Red.PNG" />
+    <Resource Include="images\Indicator-Yellow.PNG" />
+    <Resource Include="images\PatchBar.png" />
+    <Resource Include="images\Window.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -95,7 +80,4 @@
     </None>
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Properties\" />
-  </ItemGroup>
 </Project>
