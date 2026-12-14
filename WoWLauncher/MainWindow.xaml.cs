@@ -99,6 +99,24 @@ namespace WoWLauncher
             }
         }
 
+        // Open the WoI community Discord in the user's default browser.
+        private void DiscordButton_Click(object? sender, RoutedEventArgs? e)
+        {
+            Process.Start(new ProcessStartInfo("https://discord.gg/G3rKQfQ")
+            {
+                UseShellExecute = true
+            });
+        }
+
+        // Open the WoI voting page in the user's default browser.
+        private void VoteButton_Click(object? sender, RoutedEventArgs? e)
+        {
+            Process.Start(new ProcessStartInfo("https://worldofimmortality.com/vote/index.php")
+            {
+                UseShellExecute = true
+            });
+        }
+
         private void RichTextBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
         {
 
