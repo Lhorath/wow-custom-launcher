@@ -18,6 +18,7 @@ namespace WoWLauncher.Patcher
         private readonly MainWindow m_WndRef;
         private int m_PatchIndex;
         private bool m_Patching;
+        private bool m_PatchFailed;
         private List<PatchData> m_Patches;
         private readonly Stopwatch m_DownloadStopWatch;
         private WebClient? m_PatchListClient;
@@ -46,8 +47,12 @@ namespace WoWLauncher.Patcher
         {
             if (init)
             {
+                m_PatchFailed = false;
                 m_WndRef.progressInfo.IsEnabled = false;
                 m_WndRef.progressBar.Value = 0;
+                m_WndRef.progressBar.Visibility = Visibility.Collapsed;
+                m_WndRef.patchBarImage.Visibility = Visibility.Collapsed;
+                m_WndRef.gameUpToDateText.Visibility = Visibility.Collapsed;
                 m_WndRef.progressInfo.Visibility = Visibility.Visible;
                 m_WndRef.progressInfo.Content = "Getting patch list...";
 
@@ -84,6 +89,7 @@ namespace WoWLauncher.Patcher
             }
             catch (Exception ex)
             {
+                m_PatchFailed = true;
                 m_WndRef.progressInfo.Content = $"Invalid patch list: {ex.Message}";
                 FinishPatch();
                 return;
@@ -154,6 +160,9 @@ namespace WoWLauncher.Patcher
         {
             m_PatchListClient?.Dispose();
             m_PatchListClient = null;
+            m_PatchFailed = true;
+            m_WndRef.progressBar.Visibility = Visibility.Visible;
+            m_WndRef.patchBarImage.Visibility = Visibility.Visible;
             m_WndRef.progressBar.Value = 100;
             m_WndRef.playBtn.IsEnabled = true;
             m_WndRef.progressInfo.Visibility = Visibility.Visible;
@@ -174,28 +183,43 @@ namespace WoWLauncher.Patcher
             string localDirectory = Path.GetDirectoryName(localPath) ?? "Data";
             Directory.CreateDirectory(localDirectory);
 
-            // If a checksum is supplied, skip the download when the local file matches.
-            if (patch.Checksum.Length > 0 && File.Exists(localPath))
+            // A patch with no checksum is considered installed when its file exists.
+            // When the manifest supplies an MD5 checksum, verify the local file before skipping it.
+            bool patchAlreadyInstalled = false;
+            if (File.Exists(localPath))
             {
-                using MD5 md5 = MD5.Create();
-                using FileStream stream = File.OpenRead(localPath);
-                string localHash = BitConverter.ToString(md5.ComputeHash(stream))
-                    .Replace("-", "").ToLowerInvariant();
-
-                if (localHash.Equals(patch.Checksum, StringComparison.OrdinalIgnoreCase))
+                if (patch.Checksum.Length == 0)
                 {
-                    m_PatchIndex++;
-                    if (m_PatchIndex >= m_Patches.Count)
-                        FinishPatch();
-                    else
-                        DownloadPatch(m_PatchIndex);
-                    return;
+                    patchAlreadyInstalled = true;
                 }
+                else
+                {
+                    using MD5 md5 = MD5.Create();
+                    using FileStream stream = File.OpenRead(localPath);
+                    string localHash = BitConverter.ToString(md5.ComputeHash(stream))
+                        .Replace("-", "").ToLowerInvariant();
+
+                    patchAlreadyInstalled = localHash.Equals(
+                        patch.Checksum, StringComparison.OrdinalIgnoreCase);
+                }
+            }
+
+            if (patchAlreadyInstalled)
+            {
+                m_PatchIndex++;
+                if (m_PatchIndex >= m_Patches.Count)
+                    FinishPatch();
+                else
+                    DownloadPatch(m_PatchIndex);
+                return;
             }
 
             string patchUrl = PatchBaseUri + string.Join("/",
                 patch.Filename.Split('/').Select(Uri.EscapeDataString));
 
+            m_WndRef.progressBar.Visibility = Visibility.Visible;
+            m_WndRef.patchBarImage.Visibility = Visibility.Visible;
+            m_WndRef.gameUpToDateText.Visibility = Visibility.Collapsed;
             m_WndRef.progressInfo.Content = $"Downloading {patch.Filename}...";
             m_PatchClient?.Dispose();
             m_PatchClient = new WebClient();
@@ -211,6 +235,7 @@ namespace WoWLauncher.Patcher
             }
             catch (Exception ex)
             {
+                m_PatchFailed = true;
                 m_WndRef.progressInfo.Content = $"Unable to download {patch.Filename}: {ex.Message}";
                 FinishPatch();
             }
@@ -223,6 +248,7 @@ namespace WoWLauncher.Patcher
 
             if (e.Cancelled || e.Error != null)
             {
+                m_PatchFailed = true;
                 m_WndRef.progressInfo.Content = $"Patch download failed: {e.Error?.Message ?? "cancelled"}";
                 FinishPatch();
                 return;
@@ -240,9 +266,15 @@ namespace WoWLauncher.Patcher
             m_PatchClient?.Dispose();
             m_PatchClient = null;
 
-            m_WndRef.progressBar.Value = 100;
             m_WndRef.playBtn.IsEnabled = true;
             m_WndRef.progressInfo.Visibility = Visibility.Hidden;
+
+            if (!m_PatchFailed)
+            {
+                m_WndRef.progressBar.Visibility = Visibility.Collapsed;
+                m_WndRef.patchBarImage.Visibility = Visibility.Collapsed;
+                m_WndRef.gameUpToDateText.Visibility = Visibility.Visible;
+            }
 
             m_Patching = false;
             m_PatchIndex = -1;
