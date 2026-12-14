@@ -44,8 +44,9 @@ namespace WoWLauncher.Updater
         {
             try
             {
-                LogUpdate("Checking update manifest: " + VersionManifestUrl);
-                string manifest = await Http.GetStringAsync(VersionManifestUrl);
+                string manifestUrl = AddCacheBuster(VersionManifestUrl);
+                LogUpdate("Checking update manifest: " + manifestUrl);
+                string manifest = await Http.GetStringAsync(manifestUrl);
                 string[] lines = manifest.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
 
                 if (lines.Length < 2 ||
@@ -107,8 +108,9 @@ namespace WoWLauncher.Updater
 
             m_WndRef.progressInfo.Visibility = Visibility.Visible;
             m_WndRef.progressInfo.Content = "Downloading new launcher (1/2)...";
-            LogUpdate("Starting launcher EXE download: " + LauncherDownloadUrl);
-            await DownloadFileAsync(LauncherDownloadUrl, newLauncherPath);
+            string launcherDownloadUrl = AddCacheBuster(LauncherDownloadUrl);
+            LogUpdate("Starting launcher EXE download: " + launcherDownloadUrl);
+            await DownloadFileAsync(launcherDownloadUrl, newLauncherPath);
             LogUpdate($"Launcher EXE downloaded: {new FileInfo(newLauncherPath).Length:N0} bytes.");
 
             m_WndRef.progressInfo.Content = "Verifying launcher download...";
@@ -128,8 +130,9 @@ namespace WoWLauncher.Updater
             }
 
             m_WndRef.progressInfo.Content = "Downloading updater helper (2/2)...";
-            LogUpdate("Starting updater helper download: " + UpdaterDownloadUrl);
-            await DownloadFileAsync(UpdaterDownloadUrl, updaterPath);
+            string updaterDownloadUrl = AddCacheBuster(UpdaterDownloadUrl);
+            LogUpdate("Starting updater helper download: " + updaterDownloadUrl);
+            await DownloadFileAsync(updaterDownloadUrl, updaterPath);
             LogUpdate($"Updater helper downloaded: {new FileInfo(updaterPath).Length:N0} bytes.");
 
             string? currentExecutable = Process.GetCurrentProcess().MainModule?.FileName;
@@ -154,6 +157,12 @@ namespace WoWLauncher.Updater
             Process.Start(startInfo);
             LogUpdate("Updater helper process started. Shutting down launcher.");
             Application.Current.Shutdown();
+        }
+
+        private static string AddCacheBuster(string url)
+        {
+            string separator = url.Contains("?", StringComparison.Ordinal) ? "&" : "?";
+            return url + separator + "nocache=" + Guid.NewGuid().ToString("N");
         }
 
         private static async Task DownloadFileAsync(string url, string destinationPath)
