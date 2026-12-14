@@ -63,7 +63,7 @@ The launcher update URLs are:
 For the current project version:
 
 ```text
-1.2.0.0
+1.2.0.3
 <64-character SHA-256 hash of WoWLauncher.exe>
 ```
 
