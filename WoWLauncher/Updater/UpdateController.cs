@@ -23,8 +23,10 @@ namespace WoWLauncher.Updater
 
         private static readonly HttpClient Http = new HttpClient
         {
-            Timeout = TimeSpan.FromSeconds(30)
+            Timeout = TimeSpan.FromSeconds(60)
         };
+
+        private static string UpdateLogPath => Path.Combine(Path.GetTempPath(), "WoILauncher-update.log");
 
         private readonly MainWindow m_WndRef;
         private string m_RealmAddress = "logon.worldofimmortality.com";
@@ -38,14 +40,11 @@ namespace WoWLauncher.Updater
             m_WndRef = wndRef;
         }
 
-        /// <summary>
-        /// Checks the remote manifest. Manifest format: version on line 1,
-        /// SHA-256 of WoWLauncher.exe on line 2.
-        /// </summary>
         public async Task CheckForUpdatesAsync()
         {
             try
             {
+                LogUpdate("Checking update manifest: " + VersionManifestUrl);
                 string manifest = await Http.GetStringAsync(VersionManifestUrl);
                 string[] lines = manifest.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
 
@@ -53,14 +52,19 @@ namespace WoWLauncher.Updater
                     !Version.TryParse(lines[0].Trim(), out Version? onlineVersion) ||
                     !IsSha256(lines[1].Trim()))
                 {
+                    LogUpdate("Update manifest is invalid. Manifest contents: " + manifest);
                     return;
                 }
 
                 Version localVersion = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 0);
+                LogUpdate($"Local launcher version: {localVersion}; remote launcher version: {onlineVersion}.");
                 m_NeedsUpdate = onlineVersion > localVersion;
 
                 if (!m_NeedsUpdate)
+                {
+                    LogUpdate("Launcher is already up to date.");
                     return;
+                }
 
                 MessageBoxResult choice = MessageBox.Show(
                     m_WndRef,
@@ -71,14 +75,25 @@ namespace WoWLauncher.Updater
                     MessageBoxResult.Yes);
 
                 if (choice != MessageBoxResult.Yes)
+                {
+                    LogUpdate("User declined the launcher update.");
                     return;
+                }
 
                 await DownloadAndStartUpdaterAsync(lines[1].Trim());
             }
             catch (Exception ex)
             {
-                // An unavailable update server must not prevent the game launcher from opening.
-                Debug.WriteLine($"Launcher update check failed: {ex}");
+                LogUpdate("UPDATE CHECK/INSTALL FAILED: " + ex);
+                m_WndRef.progressInfo.Visibility = Visibility.Visible;
+                m_WndRef.progressInfo.Content = "Launcher update failed. See WoILauncher-update.log.";
+                MessageBox.Show(
+                    m_WndRef,
+                    "The launcher update could not be completed. The launcher will remain open.\n\n" +
+                    ex.Message + "\n\nDiagnostic log: " + UpdateLogPath,
+                    "Launcher update failed",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
             }
         }
 
@@ -91,11 +106,12 @@ namespace WoWLauncher.Updater
             string updaterPath = Path.Combine(tempDirectory, "WoWLauncher.Updater.exe");
 
             m_WndRef.progressInfo.Visibility = Visibility.Visible;
-            m_WndRef.progressInfo.Content = "Downloading launcher update...";
+            m_WndRef.progressInfo.Content = "Downloading new launcher (1/2)...";
+            LogUpdate("Starting launcher EXE download: " + LauncherDownloadUrl);
+            await DownloadFileAsync(LauncherDownloadUrl, newLauncherPath);
+            LogUpdate($"Launcher EXE downloaded: {new FileInfo(newLauncherPath).Length:N0} bytes.");
 
-            byte[] launcherBytes = await Http.GetByteArrayAsync(LauncherDownloadUrl);
-            await File.WriteAllBytesAsync(newLauncherPath, launcherBytes);
-
+            m_WndRef.progressInfo.Content = "Verifying launcher download...";
             string actualHash;
             using (SHA256 sha = SHA256.Create())
             using (FileStream stream = File.OpenRead(newLauncherPath))
@@ -103,14 +119,18 @@ namespace WoWLauncher.Updater
                 actualHash = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
             }
 
+            LogUpdate("Launcher SHA256 expected: " + expectedHash);
+            LogUpdate("Launcher SHA256 received: " + actualHash);
             if (!string.Equals(actualHash, expectedHash, StringComparison.OrdinalIgnoreCase))
             {
                 File.Delete(newLauncherPath);
-                throw new InvalidDataException("The downloaded launcher failed SHA-256 verification.");
+                throw new InvalidDataException("The downloaded launcher failed SHA-256 verification. Check that version.txt contains the hash of the exact WoWLauncher.exe currently hosted.");
             }
 
-            byte[] updaterBytes = await Http.GetByteArrayAsync(UpdaterDownloadUrl);
-            await File.WriteAllBytesAsync(updaterPath, updaterBytes);
+            m_WndRef.progressInfo.Content = "Downloading updater helper (2/2)...";
+            LogUpdate("Starting updater helper download: " + UpdaterDownloadUrl);
+            await DownloadFileAsync(UpdaterDownloadUrl, updaterPath);
+            LogUpdate($"Updater helper downloaded: {new FileInfo(updaterPath).Length:N0} bytes.");
 
             string? currentExecutable = Process.GetCurrentProcess().MainModule?.FileName;
             if (string.IsNullOrWhiteSpace(currentExecutable))
@@ -130,13 +150,38 @@ namespace WoWLauncher.Updater
             startInfo.ArgumentList.Add("--sha256");
             startInfo.ArgumentList.Add(expectedHash);
 
+            LogUpdate("Starting updater helper: " + updaterPath);
             Process.Start(startInfo);
+            LogUpdate("Updater helper process started. Shutting down launcher.");
             Application.Current.Shutdown();
         }
 
-        /// <summary>
-        /// Retrieves the realm address without blocking the UI thread.
-        /// </summary>
+        private static async Task DownloadFileAsync(string url, string destinationPath)
+        {
+            using HttpResponseMessage response = await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
+            LogUpdate($"HTTP response for {url}: {(int)response.StatusCode} {response.ReasonPhrase}; content length: {response.Content.Headers.ContentLength?.ToString() ?? "unknown"}.");
+            response.EnsureSuccessStatusCode();
+
+            await using Stream input = await response.Content.ReadAsStreamAsync();
+            await using FileStream output = new FileStream(destinationPath, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true);
+            await input.CopyToAsync(output);
+            await output.FlushAsync();
+        }
+
+        private static void LogUpdate(string message)
+        {
+            string entry = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] {message}{Environment.NewLine}";
+            try
+            {
+                File.AppendAllText(UpdateLogPath, entry);
+            }
+            catch (Exception logException)
+            {
+                Debug.WriteLine("Unable to write launcher update log: " + logException);
+            }
+            Debug.WriteLine(message);
+        }
+
         public async Task RetrieveRealmIPAsync()
         {
             m_RealmAddress = "logon.worldofimmortality.com";
