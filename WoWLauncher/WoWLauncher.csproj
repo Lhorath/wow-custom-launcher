@@ -5,14 +5,15 @@
     <TargetFramework>net6.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
-    <Title>World of Warcraft Launcher</Title>
+    <Title>World of Immortality Launcher</Title>
+    <Description>World of Immortality Launcher</Description>
     <Authors>Private Server Host</Authors>
     <Company>World of Immortality</Company>
     <ProduceReferenceAssembly>False</ProduceReferenceAssembly>
     <ApplicationIcon>wow_app.ico</ApplicationIcon>
     <AssemblyName>WoWLauncher</AssemblyName>
     <Product>World of Immortality Launcher</Product>
-    <Copyright>Games by Lance 2022</Copyright>
+    <Copyright>2009 - 2026 World of Immortality</Copyright>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>1.2.0.0</Version>
     <AssemblyVersion>1.2.0.0</AssemblyVersion>
