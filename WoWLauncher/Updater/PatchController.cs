@@ -136,6 +136,12 @@ namespace WoWLauncher.Patcher
                 if (filename.StartsWith("Data/", StringComparison.OrdinalIgnoreCase))
                     filename = filename.Substring(5);
 
+                // WoI patch files always use an uppercase .MPQ extension.
+                // Normalize the manifest value so both the request URL and local
+                // install path use the exact casing expected by the patch server.
+                if (filename.EndsWith(".mpq", StringComparison.OrdinalIgnoreCase))
+                    filename = filename.Substring(0, filename.Length - 4) + ".MPQ";
+
                 string[] pathSegments = filename.Split('/');
                 if (string.IsNullOrWhiteSpace(filename) ||
                     pathSegments.Any(segment => string.IsNullOrWhiteSpace(segment) || segment == "." || segment == ".."))
