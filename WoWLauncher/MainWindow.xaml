@@ -116,28 +116,22 @@
             </Button.Background>
         </Button>
 
-        <Grid HorizontalAlignment="Left" Margin="80,476,0,0" VerticalAlignment="Top" Width="446" Height="27">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-
-            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+        <StackPanel HorizontalAlignment="Left" Margin="80,418,0,0" VerticalAlignment="Top" Width="220" Height="72" Orientation="Vertical">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="24">
                 <Image x:Name="authStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
                 <TextBlock Text="Authserver" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
             </StackPanel>
 
-            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="24">
                 <Image x:Name="immortalityStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
                 <TextBlock Text="Immortality (10x)" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
             </StackPanel>
 
-            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="24">
                 <Image x:Name="furyStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
                 <TextBlock Text="Fury (3x)" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
             </StackPanel>
-        </Grid>
+        </StackPanel>
         <ProgressBar x:Name="progressBar" HorizontalAlignment="Left" Height="42" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF06A4B0" BorderThickness="0,0,0,0" Background="#FF192D33"/>
         <Image HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/PatchBar.png"/>
 
