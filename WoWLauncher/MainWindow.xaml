@@ -132,8 +132,9 @@
                 <TextBlock Text="Fury (3x)" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
             </StackPanel>
         </StackPanel>
-        <ProgressBar x:Name="progressBar" HorizontalAlignment="Left" Height="42" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF06A4B0" BorderThickness="0,0,0,0" Background="#FF192D33"/>
-        <Image HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/PatchBar.png"/>
+        <ProgressBar x:Name="progressBar" HorizontalAlignment="Left" Height="42" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF06A4B0" BorderThickness="0,0,0,0" Background="#FF192D33" Visibility="Collapsed"/>
+        <Image x:Name="patchBarImage" HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/PatchBar.png" Visibility="Collapsed"/>
+        <TextBlock x:Name="gameUpToDateText" Text="Your Game is Up to Date" HorizontalAlignment="Left" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Height="42" Padding="0,10,0,0" Foreground="#FF4ABDE4" FontFamily="Californian FB" FontSize="22" FontWeight="Bold" TextAlignment="Center" Visibility="Collapsed"/>
 
         <RichTextBox Margin="60,244,436,186" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" TextChanged="RichTextBox_TextChanged" >
             <FlowDocument>
