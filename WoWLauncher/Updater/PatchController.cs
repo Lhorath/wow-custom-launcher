@@ -108,12 +108,15 @@ namespace WoWLauncher.Patcher
             DownloadPatch(m_PatchIndex);
         }
 
-        private List<PatchData> PreparePatchList(IEnumerable<string> lines)
+        private List<PatchData> PreparePatchList(IEnumerable<string?> lines)
         {
             List<PatchData> patches = new List<PatchData>();
 
-            foreach (string rawLine in lines)
+            foreach (string? rawLine in lines)
             {
+                if (string.IsNullOrWhiteSpace(rawLine))
+                    continue;
+
                 string line = rawLine.Trim();
                 if (line.Length == 0 || line.StartsWith("#"))
                     continue;
@@ -166,7 +169,19 @@ namespace WoWLauncher.Patcher
             m_WndRef.progressBar.Value = 100;
             m_WndRef.playBtn.IsEnabled = true;
             m_WndRef.progressInfo.Visibility = Visibility.Visible;
-            m_WndRef.progressInfo.Content = "Unable to download patch list!";
+            string detail = "Unable to download patch list.";
+            if (error is WebException webException)
+            {
+                string status = webException.Status.ToString();
+                if (webException.Response is HttpWebResponse response)
+                    status += $" (HTTP {(int)response.StatusCode} {response.StatusDescription})";
+                detail += $" {status}. URL: {PatchListUri}";
+            }
+            else if (error != null)
+            {
+                detail += $" {error.Message} URL: {PatchListUri}";
+            }
+            m_WndRef.progressInfo.Content = detail;
             m_DownloadStopWatch.Reset();
         }
 
