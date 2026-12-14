@@ -16,10 +16,18 @@ internal static class Program
             if (!File.Exists(targetPath) || !File.Exists(sourcePath))
                 throw new FileNotFoundException("The launcher or downloaded update file is missing.");
 
-            using (Process parent = Process.GetProcessById(processId))
+            // The launcher may already have exited by the time this helper starts.
+            try
             {
-                if (!parent.WaitForExit(60000))
-                    throw new TimeoutException("The launcher did not close in time.");
+                using (Process parent = Process.GetProcessById(processId))
+                {
+                    if (!parent.WaitForExit(60000))
+                        throw new TimeoutException("The launcher did not close in time.");
+                }
+            }
+            catch (ArgumentException)
+            {
+                // No process with that ID remains; replacement can proceed.
             }
 
             string actualHash;
