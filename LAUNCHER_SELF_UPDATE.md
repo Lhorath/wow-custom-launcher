@@ -35,22 +35,23 @@ WoWLauncher.Updater\bin\Release\net6.0-windows\win-x64\publish\WoWLauncher.Updat
 Upload the two published executables and a version manifest to:
 
 ```
+/utility/downloads/Launcher/
+  version.txt
+  WoWLauncher.exe
+  WoWLauncher.Updater.exe
+
 /Patch/
   realm.txt
   plist.txt
   Data/
     ...
-  Launcher/
-    version.txt
-    WoWLauncher.exe
-    WoWLauncher.Updater.exe
 ```
 
 The launcher update URLs are:
 
-- `https://patch.worldofimmortality.com/Patch/Launcher/version.txt`
-- `https://patch.worldofimmortality.com/Patch/Launcher/WoWLauncher.exe`
-- `https://patch.worldofimmortality.com/Patch/Launcher/WoWLauncher.Updater.exe`
+- `https://worldofimmortality.com/utility/downloads/Launcher/version.txt`
+- `https://worldofimmortality.com/utility/downloads/Launcher/WoWLauncher.exe`
+- `https://worldofimmortality.com/utility/downloads/Launcher/WoWLauncher.Updater.exe`
 
 ## Version manifest format
 
@@ -83,4 +84,4 @@ Upload the exact EXE whose hash is in `version.txt`. When releasing a future ver
 - The old EXE is retained as a backup until the replacement starts.
 - The helper and downloaded update are stored under the Windows temporary directory and cleaned up after replacement.
 
-The launcher is designed to be placed beside `Wow.exe`, as required by the existing game-launching and patching workflow.
+The launcher is designed to be placed beside `Wow.exe`, as required by the existing game-launching and patching workflow. The application manifest requests `requireAdministrator`, so Windows displays a UAC consent prompt when the launcher starts. The temporary updater is launched by the elevated launcher and performs the executable replacement with the same elevated permissions.
