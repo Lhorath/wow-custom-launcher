@@ -120,21 +120,25 @@
             </Button.Background>
         </Button>
 
-        <StackPanel HorizontalAlignment="Left" Margin="80,418,0,0" VerticalAlignment="Top" Width="220" Height="72" Orientation="Vertical">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="24">
-                <Image x:Name="authStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
-                <TextBlock Text="Authserver" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
-            </StackPanel>
-
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="24">
-                <Image x:Name="immortalityStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
-                <TextBlock Text="Immortality (10x)" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
-            </StackPanel>
-
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="24">
-                <Image x:Name="furyStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
-                <TextBlock Text="Fury (3x)" Margin="5,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
-            </StackPanel>
+        <StackPanel HorizontalAlignment="Left" Margin="80,418,0,0" VerticalAlignment="Top" Width="260" Height="96" Orientation="Vertical">
+            <Border Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,0,0,3">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="22">
+                    <Image x:Name="authStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
+                    <TextBlock Text="Authserver" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+                </StackPanel>
+            </Border>
+            <Border Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,0,0,3">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="22">
+                    <Image x:Name="immortalityStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
+                    <TextBlock Text="Immortality (10x)" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+                </StackPanel>
+            </Border>
+            <Border Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="6,2">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="22">
+                    <Image x:Name="furyStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
+                    <TextBlock Text="Fury (3x)" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+                </StackPanel>
+            </Border>
         </StackPanel>
         <ProgressBar x:Name="progressBar" HorizontalAlignment="Left" Height="42" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF06A4B0" BorderThickness="0,0,0,0" Background="#FF192D33" Visibility="Collapsed"/>
         <Image x:Name="patchBarImage" HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/New-PatchBar.png" Visibility="Collapsed"/>
@@ -143,7 +147,7 @@
         <RichTextBox Margin="60,244,436,348" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" TextChanged="RichTextBox_TextChanged" >
             <FlowDocument>
                 <Paragraph TextAlignment="Center">
-                    <Run Text="Community " FontSize="32" FontWeight="Bold" />
+                    <Run Text="Community " FontSize="32" FontWeight="Bold" FontFamily="/WoWLauncher;component/font/#LifeCraft" />
                 </Paragraph>
 
 
