@@ -53,21 +53,21 @@
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter Property="Background" TargetName="border">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button-Header.png" Stretch="None" />
+                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button-Header.png" Stretch="Fill" />
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter Property="Background" TargetName="border">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button-Click.png" Stretch="None" />
+                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button-Click.png" Stretch="Fill" />
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Background" TargetName="border">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button-Disabled.png" Stretch="None" />
+                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button-Disabled.png" Stretch="Fill" />
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -112,7 +112,7 @@
         <Image MouseDown="Window_MouseDown" HorizontalAlignment="Left" Height="639" VerticalAlignment="Top" Width="867" Source="/WoWLauncher;component/images/New-Window.png" Stretch="None" Margin="1,0,0,0" />
         <Button x:Name="playBtn" Style="{DynamicResource PlayBtn}"  Content="Play" HorizontalAlignment="Left" Margin="635,507,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="playBtn_Click">
             <Button.Background>
-                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="None"/>
+                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
             </Button.Background>
         </Button>
 
@@ -153,12 +153,12 @@
         </Button>
         <Button x:Name="playBtn_Copy" Style="{DynamicResource PlayBtn}"  Content="DISCORD" HorizontalAlignment="Left" Margin="164,0,0,0" VerticalAlignment="Center" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="DiscordButton_Click">
             <Button.Background>
-                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="None"/>
+                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
             </Button.Background>
         </Button>
-        <Button x:Name="playBtn_Copy1" Style="{DynamicResource PlayBtn}"  Content="VOTE" HorizontalAlignment="Left" Margin="164,345,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="VoteButton_Click">
+        <Button x:Name="playBtn_Copy1" Style="{DynamicResource PlayBtn}"  Content="VOTE" HorizontalAlignment="Left" Margin="164,355,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="VoteButton_Click">
             <Button.Background>
-                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="None"/>
+                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
             </Button.Background>
         </Button>
     </Grid>
