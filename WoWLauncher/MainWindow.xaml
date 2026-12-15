@@ -150,7 +150,7 @@
             </FlowDocument>
         </RichTextBox>
         <Label x:Name="progressInfo" Content="0% (Downloaded 0/0 MB, 0 Mb/s)" HorizontalAlignment="Left" Margin="80,564,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF4ABDE4" FontFamily="Californian FB" Visibility="Hidden"/>
-        <Button Style="{DynamicResource CloseBtn}" HorizontalAlignment="Left" Margin="782,136,0,0" VerticalAlignment="Top" Height="42" Width="43" Foreground="{x:Null}" BorderBrush="{x:Null}" Click="Close_Click">
+        <Button Style="{DynamicResource CloseBtn}" HorizontalAlignment="Left" Margin="796,22,0,0" VerticalAlignment="Top" Height="42" Width="43" Foreground="{x:Null}" BorderBrush="{x:Null}" Click="Close_Click">
             <Button.Background>
                 <ImageBrush ImageSource="/WoWLauncher;component/images/New-Close.png" Stretch="Uniform"/>
             </Button.Background>
