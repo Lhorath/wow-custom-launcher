@@ -63,6 +63,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="font\LifeCraft_Font.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Resource Include="images\Indicator-Green.PNG" />
     <Resource Include="images\Indicator-Red.PNG" />
     <Resource Include="images\Indicator-Yellow.PNG" />
