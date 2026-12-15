@@ -112,7 +112,7 @@
         <Image MouseDown="Window_MouseDown" HorizontalAlignment="Left" Height="639" VerticalAlignment="Top" Width="867" Source="/WoWLauncher;component/images/New-Window.png" Stretch="None" Margin="1,0,0,0" />
         <Button x:Name="playBtn" Style="{DynamicResource PlayBtn}"  Content="Play" HorizontalAlignment="Left" Margin="635,507,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="playBtn_Click">
             <Button.Background>
-                <ImageBrush ImageSource="/WoWLauncher;component/WoWLauncher;component/images/New-Button.png" Stretch="None"/>
+                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="None"/>
             </Button.Background>
         </Button>
 
