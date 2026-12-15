@@ -41,18 +41,21 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="images\Button-Click.png" />
-    <None Remove="images\Button-Disabled.png" />
-    <None Remove="images\Button-Hover.png" />
-    <None Remove="images\Button.png" />
-    <None Remove="images\Close-Click.PNG" />
-    <None Remove="images\Close-Hover.png" />
-    <None Remove="images\Close.PNG" />
     <None Remove="images\Indicator-Green.PNG" />
     <None Remove="images\Indicator-Red.PNG" />
     <None Remove="images\Indicator-Yellow.PNG" />
-    <None Remove="images\PatchBar.png" />
-    <None Remove="images\Window.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="images\\New-Button-Click.png" />
+    <None Remove="images\\New-Button-Disabled.png" />
+    <None Remove="images\\New-Button-Header.png" />
+    <None Remove="images\\New-Button.png" />
+    <None Remove="images\\New-Close-Click.png" />
+    <None Remove="images\\New-Close-Hover.png" />
+    <None Remove="images\\New-Close.png" />
+    <None Remove="images\\New-PatchBar.png" />
+    <None Remove="images\\New-Window.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -60,18 +63,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="images\Button-Click.png" />
-    <Resource Include="images\Button-Disabled.png" />
-    <Resource Include="images\Button-Hover.png" />
-    <Resource Include="images\Button.png" />
-    <Resource Include="images\Close-Click.PNG" />
-    <Resource Include="images\Close-Hover.png" />
-    <Resource Include="images\Close.PNG" />
     <Resource Include="images\Indicator-Green.PNG" />
     <Resource Include="images\Indicator-Red.PNG" />
     <Resource Include="images\Indicator-Yellow.PNG" />
-    <Resource Include="images\PatchBar.png" />
-    <Resource Include="images\Window.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -79,6 +73,18 @@
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="images\\New-Button-Click.png" />
+    <Resource Include="images\\New-Button-Disabled.png" />
+    <Resource Include="images\\New-Button-Header.png" />
+    <Resource Include="images\\New-Button.png" />
+    <Resource Include="images\\New-Close-Click.png" />
+    <Resource Include="images\\New-Close-Hover.png" />
+    <Resource Include="images\\New-Close.png" />
+    <Resource Include="images\\New-PatchBar.png" />
+    <Resource Include="images\\New-Window.png" />
   </ItemGroup>
 
 </Project>
