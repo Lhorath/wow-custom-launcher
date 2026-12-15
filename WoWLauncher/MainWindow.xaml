@@ -53,21 +53,21 @@
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter Property="Background" TargetName="border">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/WoWLauncher;component/images/Button-Hover.png" Stretch="None" />
+                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button-Header.png" Stretch="None" />
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter Property="Background" TargetName="border">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/WoWLauncher;component/images/Button-Click.png" Stretch="None" />
+                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button-Click.png" Stretch="None" />
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Background" TargetName="border">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/WoWLauncher;component/images/Button-Disabled.png" Stretch="None" />
+                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button-Disabled.png" Stretch="None" />
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -90,14 +90,14 @@
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter Property="Background" TargetName="border">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/WoWLauncher;component/images/Close-Hover.png" Stretch="Uniform" />
+                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Close-Hover.png" Stretch="Uniform" />
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter Property="Background" TargetName="border">
                                     <Setter.Value>
-                                        <ImageBrush ImageSource="/WoWLauncher;component/images/Close-Click.png" Stretch="Uniform" />
+                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Close-Click.png" Stretch="Uniform" />
                                     </Setter.Value>
                                 </Setter>
                             </Trigger>
@@ -109,10 +109,10 @@
     </Window.Resources>
 
     <Grid>
-        <Image MouseDown="Window_MouseDown" HorizontalAlignment="Left" Height="639" VerticalAlignment="Top" Width="867" Source="/WoWLauncher;component/images/Window.png" Stretch="None" Margin="1,0,0,0" />
+        <Image MouseDown="Window_MouseDown" HorizontalAlignment="Left" Height="639" VerticalAlignment="Top" Width="867" Source="/WoWLauncher;component/images/New-Window.png" Stretch="None" Margin="1,0,0,0" />
         <Button x:Name="playBtn" Style="{DynamicResource PlayBtn}"  Content="Play" HorizontalAlignment="Left" Margin="635,507,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="playBtn_Click">
             <Button.Background>
-                <ImageBrush ImageSource="/WoWLauncher;component/images/Button.png" Stretch="None"/>
+                <ImageBrush ImageSource="/WoWLauncher;component/WoWLauncher;component/images/New-Button.png" Stretch="None"/>
             </Button.Background>
         </Button>
 
@@ -133,7 +133,7 @@
             </StackPanel>
         </StackPanel>
         <ProgressBar x:Name="progressBar" HorizontalAlignment="Left" Height="42" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF06A4B0" BorderThickness="0,0,0,0" Background="#FF192D33" Visibility="Collapsed"/>
-        <Image x:Name="patchBarImage" HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/PatchBar.png" Visibility="Collapsed"/>
+        <Image x:Name="patchBarImage" HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/New-PatchBar.png" Visibility="Collapsed"/>
         <TextBlock x:Name="gameUpToDateText" Text="Your Game is Up to Date" HorizontalAlignment="Left" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Height="42" Padding="0,10,0,0" Foreground="#FF4ABDE4" FontFamily="Californian FB" FontSize="22" FontWeight="Bold" TextAlignment="Center" Visibility="Collapsed"/>
 
         <RichTextBox Margin="60,244,436,348" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" TextChanged="RichTextBox_TextChanged" >
@@ -148,17 +148,17 @@
         <Label x:Name="progressInfo" Content="0% (Downloaded 0/0 MB, 0 Mb/s)" HorizontalAlignment="Left" Margin="80,564,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF4ABDE4" FontFamily="Californian FB" Visibility="Hidden"/>
         <Button Style="{DynamicResource CloseBtn}" HorizontalAlignment="Left" Margin="782,136,0,0" VerticalAlignment="Top" Height="42" Width="43" Foreground="{x:Null}" BorderBrush="{x:Null}" Click="Close_Click">
             <Button.Background>
-                <ImageBrush ImageSource="/WoWLauncher;component/images/Close.png" Stretch="Uniform"/>
+                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Close.png" Stretch="Uniform"/>
             </Button.Background>
         </Button>
         <Button x:Name="playBtn_Copy" Style="{DynamicResource PlayBtn}"  Content="DISCORD" HorizontalAlignment="Left" Margin="164,0,0,0" VerticalAlignment="Center" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="DiscordButton_Click">
             <Button.Background>
-                <ImageBrush ImageSource="/images/Button.png" Stretch="None"/>
+                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="None"/>
             </Button.Background>
         </Button>
         <Button x:Name="playBtn_Copy1" Style="{DynamicResource PlayBtn}"  Content="VOTE" HorizontalAlignment="Left" Margin="164,345,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="VoteButton_Click">
             <Button.Background>
-                <ImageBrush ImageSource="/images/Button.png" Stretch="None"/>
+                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="None"/>
             </Button.Background>
         </Button>
     </Grid>
