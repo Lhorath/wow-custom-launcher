@@ -44,6 +44,8 @@
     <None Remove="images\Indicator-Green.PNG" />
     <None Remove="images\Indicator-Red.PNG" />
     <None Remove="images\Indicator-Yellow.PNG" />
+    <None Remove="images\eventsicon.png" />
+    <None Remove="images\newsicon.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -71,6 +73,8 @@
     <Resource Include="images\Indicator-Green.PNG" />
     <Resource Include="images\Indicator-Red.PNG" />
     <Resource Include="images\Indicator-Yellow.PNG" />
+    <Resource Include="images\eventsicon.png" />
+    <Resource Include="images\newsicon.png" />
   </ItemGroup>
 
   <ItemGroup>
