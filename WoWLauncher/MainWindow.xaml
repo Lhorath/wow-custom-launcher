@@ -113,63 +113,63 @@
         <Image MouseDown="Window_MouseDown" HorizontalAlignment="Left" Height="864" VerticalAlignment="Top" Width="1152" Source="/WoWLauncher;component/images/New-Window.png" Stretch="None" Margin="0" />
         <!-- Scale the existing 867x639 control layout to the new background. -->
         <Viewbox Stretch="Fill" HorizontalAlignment="Left" VerticalAlignment="Top" Width="1152" Height="864">
-        <Grid Width="867" Height="639">
-        <Button x:Name="playBtn" Style="{DynamicResource PlayBtn}"  Content="Play" HorizontalAlignment="Left" Margin="635,507,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="playBtn_Click">
-            <Button.Background>
-                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
-            </Button.Background>
-        </Button>
+            <Grid Width="867" Height="639">
+                <Button x:Name="playBtn" Style="{DynamicResource PlayBtn}"  Content="Play" HorizontalAlignment="Left" Margin="635,507,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="playBtn_Click">
+                    <Button.Background>
+                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
+                    </Button.Background>
+                </Button>
 
-        <StackPanel HorizontalAlignment="Left" Margin="80,418,0,0" VerticalAlignment="Top" Width="260" Height="96" Orientation="Vertical">
-            <Border Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,0,0,3">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="22">
-                    <Image x:Name="authStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
-                    <TextBlock Text="Authserver" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+                <StackPanel HorizontalAlignment="Left" Margin="80,418,0,0" VerticalAlignment="Top" Width="260" Height="96" Orientation="Vertical">
+                    <Border Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,0,0,3">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="22">
+                            <Image x:Name="authStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
+                            <TextBlock Text="Authserver" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,0,0,3">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="22">
+                            <Image x:Name="immortalityStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
+                            <TextBlock Text="Immortality (10x)" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="6,2">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="22">
+                            <Image x:Name="furyStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
+                            <TextBlock Text="Fury (3x)" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
-            </Border>
-            <Border Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,0,0,3">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="22">
-                    <Image x:Name="immortalityStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
-                    <TextBlock Text="Immortality (10x)" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
-                </StackPanel>
-            </Border>
-            <Border Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="6,2">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="22">
-                    <Image x:Name="furyStatusIcon" Width="18" Height="18" Source="/WoWLauncher;component/images/Indicator-Yellow.PNG" Stretch="None"/>
-                    <TextBlock Text="Fury (3x)" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="White" FontSize="14" FontWeight="Bold" FontFamily="Californian FB"/>
-                </StackPanel>
-            </Border>
-        </StackPanel>
-        <ProgressBar x:Name="progressBar" HorizontalAlignment="Left" Height="42" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF06A4B0" BorderThickness="0,0,0,0" Background="#FF192D33" Visibility="Collapsed"/>
-        <Image x:Name="patchBarImage" HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/New-PatchBar.png" Visibility="Collapsed"/>
-        <TextBlock x:Name="gameUpToDateText" Text="Your Game is Up to Date" HorizontalAlignment="Left" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Height="42" Padding="0,10,0,0" Foreground="#FF4ABDE4" FontFamily="Californian FB" FontSize="22" FontWeight="Bold" TextAlignment="Center" Visibility="Collapsed"/>
+                <ProgressBar x:Name="progressBar" HorizontalAlignment="Left" Height="42" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF06A4B0" BorderThickness="0,0,0,0" Background="#FF192D33" Visibility="Collapsed"/>
+                <Image x:Name="patchBarImage" HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/New-PatchBar.png" Visibility="Collapsed"/>
+                <TextBlock x:Name="gameUpToDateText" Text="Your Game is Up to Date" HorizontalAlignment="Left" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Height="42" Padding="0,10,0,0" Foreground="#FF4ABDE4" FontFamily="Californian FB" FontSize="22" FontWeight="Bold" TextAlignment="Center" Visibility="Collapsed"/>
 
-        <RichTextBox Margin="60,244,436,348" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" TextChanged="RichTextBox_TextChanged" >
-            <FlowDocument>
-                <Paragraph TextAlignment="Center">
-                    <Run Text="Community " FontSize="32" FontWeight="Bold" FontFamily="/WoWLauncher;component/font/#LifeCraft" />
-                </Paragraph>
+                <RichTextBox Margin="607,167,53,425" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" TextChanged="RichTextBox_TextChanged" >
+                    <FlowDocument>
+                        <Paragraph TextAlignment="Center">
+                            <Run Text="COMMUNITY " FontSize="38" FontWeight="Bold" FontFamily="/WoWLauncher;component/font/#LifeCraft" />
+                        </Paragraph>
 
 
-            </FlowDocument>
-        </RichTextBox>
-        <Label x:Name="progressInfo" Content="0% (Downloaded 0/0 MB, 0 Mb/s)" HorizontalAlignment="Left" Margin="80,564,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF4ABDE4" FontFamily="Californian FB" Visibility="Hidden"/>
-        <Button Style="{DynamicResource CloseBtn}" HorizontalAlignment="Left" Margin="796,22,0,0" VerticalAlignment="Top" Height="42" Width="43" Foreground="{x:Null}" BorderBrush="{x:Null}" Click="Close_Click">
-            <Button.Background>
-                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Close.png" Stretch="Uniform"/>
-            </Button.Background>
-        </Button>
-        <Button x:Name="playBtn_Copy" Style="{DynamicResource PlayBtn}"  Content="DISCORD" HorizontalAlignment="Left" Margin="164,0,0,0" VerticalAlignment="Center" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="DiscordButton_Click">
-            <Button.Background>
-                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
-            </Button.Background>
-        </Button>
-        <Button x:Name="playBtn_Copy1" Style="{DynamicResource PlayBtn}"  Content="VOTE" HorizontalAlignment="Left" Margin="164,355,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="VoteButton_Click">
-            <Button.Background>
-                <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
-            </Button.Background>
-        </Button>
-        </Grid>
+                    </FlowDocument>
+                </RichTextBox>
+                <Label x:Name="progressInfo" Content="0% (Downloaded 0/0 MB, 0 Mb/s)" HorizontalAlignment="Left" Margin="80,564,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF4ABDE4" FontFamily="Californian FB" Visibility="Hidden"/>
+                <Button Style="{DynamicResource CloseBtn}" HorizontalAlignment="Left" Margin="796,22,0,0" VerticalAlignment="Top" Height="42" Width="43" Foreground="{x:Null}" BorderBrush="{x:Null}" Click="Close_Click">
+                    <Button.Background>
+                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Close.png" Stretch="Uniform"/>
+                    </Button.Background>
+                </Button>
+                <Button x:Name="playBtn_Copy" Style="{DynamicResource PlayBtn}"  Content="DISCORD" HorizontalAlignment="Left" Margin="636,219,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="DiscordButton_Click">
+                    <Button.Background>
+                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
+                    </Button.Background>
+                </Button>
+                <Button x:Name="playBtn_Copy1" Style="{DynamicResource PlayBtn}"  Content="VOTE" HorizontalAlignment="Left" Margin="636,286,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="VoteButton_Click">
+                    <Button.Background>
+                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
+                    </Button.Background>
+                </Button>
+            </Grid>
         </Viewbox>
     </Grid>
 </Window>
