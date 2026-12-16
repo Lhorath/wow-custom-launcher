@@ -47,6 +47,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="images\Community.png" />
     <None Remove="images\New-Button-Click.png" />
     <None Remove="images\New-Button-Disabled.png" />
     <None Remove="images\New-Button-Header.png" />
@@ -80,6 +81,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="images\Community.png" />
     <Resource Include="images\New-Button-Click.png" />
     <Resource Include="images\New-Button-Disabled.png" />
     <Resource Include="images\New-Button-Header.png" />
