@@ -6,10 +6,16 @@
         xmlns:local="clr-namespace:WoWLauncher"
         mc:Ignorable="d"
       
-        WindowStyle="None" AllowsTransparency="True" 
+        WindowStyle="None" AllowsTransparency="True"
+        ResizeMode="NoResize"
+        SizeToContent="Manual"
         Background="Transparent"
-        
-        Title="World of Warcraft Launcher" Height="864" Width="1152">
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Title="World of Warcraft Launcher"
+        Width="1152" Height="864"
+        MinWidth="1152" MinHeight="864"
+        MaxWidth="1152" MaxHeight="864">
 
     <Window.Resources>
         <Style TargetType="RichTextBox">
@@ -108,9 +114,9 @@
         </Style>
     </Window.Resources>
 
-    <Grid>
-        <!-- Render the background at its native 1152x864 resolution. -->
-        <Image MouseDown="Window_MouseDown" HorizontalAlignment="Left" Height="864" VerticalAlignment="Top" Width="1152" Source="/WoWLauncher;component/images/New-Window.png" Stretch="None" Margin="0" />
+    <Grid Width="1152" Height="864" ClipToBounds="True">
+        <!-- Window, root surface, and background all use the image's native 1152x864 dimensions. -->
+        <Image MouseDown="Window_MouseDown" HorizontalAlignment="Left" Height="864" VerticalAlignment="Top" Width="1152" Source="/WoWLauncher;component/images/New-Window.png" Stretch="Fill" Margin="0" />
         <!-- Scale the existing 867x639 control layout to the new background. -->
         <Viewbox Stretch="Fill" HorizontalAlignment="Left" VerticalAlignment="Top" Width="1152" Height="864">
             <Grid Width="867" Height="639">
