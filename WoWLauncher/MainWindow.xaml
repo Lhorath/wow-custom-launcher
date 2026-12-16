@@ -114,7 +114,7 @@
         <!-- Scale the existing 867x639 control layout to the new background. -->
         <Viewbox Stretch="Fill" HorizontalAlignment="Left" VerticalAlignment="Top" Width="1152" Height="864">
             <Grid Width="867" Height="639">
-                <Button x:Name="playBtn" Style="{DynamicResource PlayBtn}"  Content="Play" HorizontalAlignment="Left" Margin="635,507,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="playBtn_Click">
+                <Button x:Name="playBtn" Style="{DynamicResource PlayBtn}"  Content="Play" HorizontalAlignment="Left" Margin="635,507,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontStretch="Normal" FontWeight="Bold" Click="playBtn_Click">
                     <Button.Background>
                         <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
                     </Button.Background>
@@ -159,12 +159,12 @@
                         <ImageBrush ImageSource="/WoWLauncher;component/images/New-Close.png" Stretch="Uniform"/>
                     </Button.Background>
                 </Button>
-                <Button x:Name="playBtn_Copy" Style="{DynamicResource PlayBtn}"  Content="DISCORD" HorizontalAlignment="Left" Margin="636,219,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="DiscordButton_Click">
+                <Button x:Name="playBtn_Copy" Style="{DynamicResource PlayBtn}"  Content="DISCORD" HorizontalAlignment="Left" Margin="164,0,0,0" VerticalAlignment="Center" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontStretch="Normal" FontWeight="Bold" Click="DiscordButton_Click">
                     <Button.Background>
                         <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
                     </Button.Background>
                 </Button>
-                <Button x:Name="playBtn_Copy1" Style="{DynamicResource PlayBtn}"  Content="VOTE" HorizontalAlignment="Left" Margin="636,286,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="Californian FB" FontStretch="Normal" FontWeight="Bold" Click="VoteButton_Click">
+                <Button x:Name="playBtn_Copy1" Style="{DynamicResource PlayBtn}"  Content="VOTE" HorizontalAlignment="Left" Margin="164,355,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontStretch="Normal" FontWeight="Bold" Click="VoteButton_Click">
                     <Button.Background>
                         <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
                     </Button.Background>

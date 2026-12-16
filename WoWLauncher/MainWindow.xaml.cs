@@ -82,17 +82,44 @@ namespace WoWLauncher
             });
         }
 
-        // Launch actual game when play button becomes active
+        // Launch the game after clearing its local Cache directory.
         private void playBtn_Click(object? sender, RoutedEventArgs? e)
         {
-            // Check if the program exists, first
-            if (File.Exists("Wow.exe") && !m_Patcher.IsPatching)
+            if (m_Patcher.IsPatching)
+                return;
+
+            string gameDirectory = AppContext.BaseDirectory;
+            string gameExecutable = Path.Combine(gameDirectory, "Wow.exe");
+            string cacheDirectory = Path.Combine(gameDirectory, "Cache");
+
+            if (!File.Exists(gameExecutable))
             {
-                Process.Start(new ProcessStartInfo("Wow.exe")
+                MessageBox.Show(this,
+                    "Cannot locate Wow.exe. Please make sure it is next to the launcher's executable.",
+                    "Game Not Found", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            try
+            {
+                // Remove only the game's Cache folder; the game recreates it as needed.
+                if (Directory.Exists(cacheDirectory))
+                    Directory.Delete(cacheDirectory, recursive: true);
+
+                Process.Start(new ProcessStartInfo(gameExecutable)
                 {
-                    UseShellExecute = true
+                    UseShellExecute = true,
+                    WorkingDirectory = gameDirectory
                 });
-                Application.Current.Shutdown(); // close launcher, maybe make this an option?
+
+                Application.Current.Shutdown();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this,
+                    "The game could not be launched because its Cache folder could not be cleared, or the game could not be started.\n\n" +
+                    ex.Message,
+                    "Unable to Launch Game", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
