@@ -130,7 +130,10 @@
                 <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="80,236,0,0" Width="525" Height="82"
                         Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="10,5">
                     <StackPanel>
-                        <TextBlock Text="News" Foreground="#FFE2C16F" FontFamily="Californian FB" FontSize="16" FontWeight="Bold"/>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Image Source="/WoWLauncher;component/images/newsicon.png" Width="18" Height="18" Stretch="Uniform" Margin="0,0,6,0"/>
+                            <TextBlock Text="News" Foreground="#FFE2C16F" FontFamily="Californian FB" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                        </StackPanel>
                         <Border Height="1" Background="#806C879B" Margin="0,3,0,4"/>
                         <TextBlock Text="Welcome to World of Immortality — all original accounts have been restored."
                                    Foreground="#FFE5EDF5" FontFamily="Californian FB" FontSize="12" TextTrimming="CharacterEllipsis"/>
@@ -141,7 +144,10 @@
                 <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="80,326,0,0" Width="525" Height="82"
                         Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="10,5">
                     <StackPanel>
-                        <TextBlock Text="Community" Foreground="#FFE2C16F" FontFamily="Californian FB" FontSize="16" FontWeight="Bold"/>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Image Source="/WoWLauncher;component/images/eventsicon.png" Width="18" Height="18" Stretch="Uniform" Margin="0,0,6,0"/>
+                            <TextBlock Text="Community" Foreground="#FFE2C16F" FontFamily="Californian FB" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                        </StackPanel>
                         <Border Height="1" Background="#806C879B" Margin="0,3,0,4"/>
                         <TextBlock Text="Join our Discord to meet other players, find a guild, and keep up with events."
                                    Foreground="#FFE5EDF5" FontFamily="Californian FB" FontSize="12" TextTrimming="CharacterEllipsis"/>
