@@ -144,15 +144,7 @@
                 <Image x:Name="patchBarImage" HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/New-PatchBar.png" Visibility="Collapsed"/>
                 <TextBlock x:Name="gameUpToDateText" Text="Your Game is Up to Date" HorizontalAlignment="Left" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Height="42" Padding="0,10,0,0" Foreground="#FF4ABDE4" FontFamily="Californian FB" FontSize="22" FontWeight="Bold" TextAlignment="Center" Visibility="Collapsed"/>
 
-                <RichTextBox Margin="607,167,53,425" Foreground="White" Background="{x:Null}" BorderBrush="{x:Null}" SelectionBrush="{x:Null}" IsReadOnly="True" SelectionTextBrush="{x:Null}" Focusable="False" AllowDrop="False" FontFamily="Californian FB" IsDocumentEnabled="True" Cursor="Arrow" TextChanged="RichTextBox_TextChanged" >
-                    <FlowDocument>
-                        <Paragraph TextAlignment="Center">
-                            <Run Text="COMMUNITY " FontSize="38" FontWeight="Bold" FontFamily="/WoWLauncher;component/font/#LifeCraft" />
-                        </Paragraph>
-
-
-                    </FlowDocument>
-                </RichTextBox>
+                <Image x:Name="communityHeader" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="607,167,0,0" Width="207" Height="47" Source="/WoWLauncher;component/images/Community.png" Stretch="Uniform" />
                 <Label x:Name="progressInfo" Content="0% (Downloaded 0/0 MB, 0 Mb/s)" HorizontalAlignment="Left" Margin="80,564,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF4ABDE4" FontFamily="Californian FB" Visibility="Hidden"/>
                 <Button Style="{DynamicResource CloseBtn}" HorizontalAlignment="Left" Margin="796,22,0,0" VerticalAlignment="Top" Height="42" Width="43" Foreground="{x:Null}" BorderBrush="{x:Null}" Click="Close_Click">
                     <Button.Background>
