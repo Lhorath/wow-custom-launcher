@@ -126,6 +126,29 @@
                     </Button.Background>
                 </Button>
 
+                <!-- Hardcoded News and Community panels. Additive only; existing layout and assets remain unchanged. -->
+                <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="80,236,0,0" Width="525" Height="82"
+                        Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="10,5">
+                    <StackPanel>
+                        <TextBlock Text="News" Foreground="#FFE2C16F" FontFamily="Californian FB" FontSize="16" FontWeight="Bold"/>
+                        <Border Height="1" Background="#806C879B" Margin="0,3,0,4"/>
+                        <TextBlock Text="Welcome to World of Immortality — all original accounts have been restored."
+                                   Foreground="#FFE5EDF5" FontFamily="Californian FB" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="Explore the Immortality (10x) and Fury (3x) realms."
+                                   Foreground="#FFB9C9D8" FontFamily="Californian FB" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Border>
+                <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="80,326,0,0" Width="525" Height="82"
+                        Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="10,5">
+                    <StackPanel>
+                        <TextBlock Text="Community" Foreground="#FFE2C16F" FontFamily="Californian FB" FontSize="16" FontWeight="Bold"/>
+                        <Border Height="1" Background="#806C879B" Margin="0,3,0,4"/>
+                        <TextBlock Text="Join our Discord to meet other players, find a guild, and keep up with events."
+                                   Foreground="#FFE5EDF5" FontFamily="Californian FB" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="Vote daily to support WoI and earn Vote Points."
+                                   Foreground="#FFB9C9D8" FontFamily="Californian FB" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Border>
                 <StackPanel HorizontalAlignment="Left" Margin="80,418,0,0" VerticalAlignment="Top" Width="260" Height="96" Orientation="Vertical">
                     <Border Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="6,2" Margin="0,0,0,3">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="22">
