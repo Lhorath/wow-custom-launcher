@@ -149,8 +149,12 @@
                             <TextBlock Text="EVENTS" Foreground="#FFE2C16F" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
                         </StackPanel>
                         <Border Height="1" Background="#806C879B" Margin="0,3,0,4"/>
-                        <TextBlock Text="The Feast of Winter Veil. is Active, Details Here: https://db.worldofimmortality.com/?event=2"
-                                   Foreground="#FFE5EDF5" FontFamily="Californian FB" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Foreground="#FFE5EDF5" FontFamily="Californian FB" FontSize="12" TextTrimming="CharacterEllipsis">
+                            <Run Text="The Feast of Winter Veil is Active, "/>
+                            <Hyperlink NavigateUri="https://db.worldofimmortality.com/?event=2"
+                                       RequestNavigate="Hyperlink_RequestNavigate"
+                                       Foreground="#FFE2C16F">Details Here</Hyperlink>
+                        </TextBlock>
                         <TextBlock Text="12 Days of Immortality is Active. Check Discord For More Info."
                                    Foreground="#FFB9C9D8" FontFamily="Californian FB" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
