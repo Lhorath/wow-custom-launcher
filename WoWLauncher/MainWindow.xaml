@@ -132,10 +132,10 @@
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Image Source="/WoWLauncher;component/images/newsicon.png" Width="18" Height="18" Stretch="Uniform" Margin="0,0,6,0"/>
-                            <TextBlock Text="News" Foreground="#FFE2C16F" FontFamily="Californian FB" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <TextBlock Text="NEWS" Foreground="#FFE2C16F" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
                         </StackPanel>
                         <Border Height="1" Background="#806C879B" Margin="0,3,0,4"/>
-                        <TextBlock Text="Welcome to World of Immortality — all original accounts have been restored."
+                        <TextBlock Text="New Launcher Now Available."
                                    Foreground="#FFE5EDF5" FontFamily="Californian FB" FontSize="12" TextTrimming="CharacterEllipsis"/>
                         <TextBlock Text="Explore the Immortality (10x) and Fury (3x) realms."
                                    Foreground="#FFB9C9D8" FontFamily="Californian FB" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
@@ -146,12 +146,12 @@
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Image Source="/WoWLauncher;component/images/eventsicon.png" Width="18" Height="18" Stretch="Uniform" Margin="0,0,6,0"/>
-                            <TextBlock Text="Community" Foreground="#FFE2C16F" FontFamily="Californian FB" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <TextBlock Text="EVENTS" Foreground="#FFE2C16F" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
                         </StackPanel>
                         <Border Height="1" Background="#806C879B" Margin="0,3,0,4"/>
-                        <TextBlock Text="Join our Discord to meet other players, find a guild, and keep up with events."
+                        <TextBlock Text="The Feast of Winter Veil. is Active, Details Here: https://db.worldofimmortality.com/?event=2"
                                    Foreground="#FFE5EDF5" FontFamily="Californian FB" FontSize="12" TextTrimming="CharacterEllipsis"/>
-                        <TextBlock Text="Vote daily to support WoI and earn Vote Points."
+                        <TextBlock Text="12 Days of Immortality is Active. Check Discord For More Info."
                                    Foreground="#FFB9C9D8" FontFamily="Californian FB" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
                 </Border>
