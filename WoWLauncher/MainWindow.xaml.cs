@@ -123,6 +123,81 @@ namespace WoWLauncher
             }
         }
 
+        // Delete only the explicitly designated non-Blizzard WoI patch filenames.
+        private void DeleteNonBlizzardPatches_Click(object? sender, RoutedEventArgs? e)
+        {
+            if (m_Patcher.IsPatching)
+            {
+                MessageBox.Show(this,
+                    "Patch files cannot be removed while a game update is in progress.",
+                    "Patching In Progress", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            string gameDirectory = AppContext.BaseDirectory;
+            List<string> targetFiles = new List<string>();
+
+            // Root Data patches: patch-4.MPQ through patch-9.MPQ and patch-a.MPQ through patch-z.MPQ.
+            // enUS patches: patch-enUS-4.MPQ through patch-enUS-9.MPQ and patch-enUS-a.MPQ through patch-enUS-z.MPQ.
+            const string patchSuffixes = "456789abcdefghijklmnopqrstuvwxyz";
+            foreach (char suffix in patchSuffixes)
+            {
+                targetFiles.Add(Path.Combine(gameDirectory, "Data", $"patch-{suffix}.MPQ"));
+                targetFiles.Add(Path.Combine(gameDirectory, "Data", "enUS", $"patch-enUS-{suffix}.MPQ"));
+            }
+
+            List<string> existingFiles = new List<string>();
+            foreach (string file in targetFiles)
+            {
+                if (File.Exists(file))
+                    existingFiles.Add(file);
+            }
+
+            if (existingFiles.Count == 0)
+            {
+                MessageBox.Show(this,
+                    "No matching non-Blizzard patch files were found.",
+                    "Nothing to Delete", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            MessageBoxResult confirmation = MessageBox.Show(this,
+                $"Are you sure you want to delete {existingFiles.Count} non-Blizzard patch file(s)?\n\n" +
+                "This removes only patch-4.MPQ through patch-9.MPQ and patch-a.MPQ through patch-z.MPQ, " +
+                "plus their matching patch-enUS files. Blizzard patches and all other files will be left untouched.",
+                "Delete Non Blizzard Patches", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+
+            if (confirmation != MessageBoxResult.Yes)
+                return;
+
+            int deletedCount = 0;
+            List<string> failedFiles = new List<string>();
+            foreach (string file in existingFiles)
+            {
+                try
+                {
+                    File.Delete(file);
+                    deletedCount++;
+                }
+                catch (Exception ex)
+                {
+                    failedFiles.Add($"{file}: {ex.Message}");
+                }
+            }
+
+            string resultMessage = $"Deleted {deletedCount} of {existingFiles.Count} matching patch file(s).";
+            if (failedFiles.Count > 0)
+            {
+                resultMessage += "\n\nThe following files could not be deleted:\n" +
+                    string.Join("\n", failedFiles);
+            }
+
+            MessageBox.Show(this, resultMessage,
+                failedFiles.Count == 0 ? "Patch Cleanup Complete" : "Patch Cleanup Incomplete",
+                MessageBoxButton.OK,
+                failedFiles.Count == 0 ? MessageBoxImage.Information : MessageBoxImage.Warning);
+        }
+
         // Open the WoI community Discord in the user's default browser.
         private void DiscordButton_Click(object? sender, RoutedEventArgs? e)
         {
