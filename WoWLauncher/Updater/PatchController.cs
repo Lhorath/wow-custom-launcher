@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Cache;
 using System.Security.Cryptography;
 using System.Windows;
 
@@ -64,12 +65,20 @@ namespace WoWLauncher.Patcher
                     File.Delete(localList);
 
                 m_PatchListClient?.Dispose();
-                m_PatchListClient = new WebClient();
+                m_PatchListClient = new WebClient
+                {
+                    // Do not allow the local .NET cache to reuse an older manifest.
+                    CachePolicy = new RequestCachePolicy(RequestCacheLevel.NoCacheNoStore)
+                };
+                m_PatchListClient.Headers[HttpRequestHeader.CacheControl] = "no-cache, no-store, max-age=0";
+                m_PatchListClient.Headers[HttpRequestHeader.Pragma] = "no-cache";
                 m_PatchListClient.DownloadFileCompleted += patch_DonePatchListAsync;
 
                 try
                 {
-                    m_PatchListClient.DownloadFileAsync(new Uri(PatchListUri), localList);
+                    // A unique query string also prevents CDN/proxy caches from serving a stale plist.txt.
+                    string requestUrl = PatchListUri + "?nocache=" + Guid.NewGuid().ToString("N");
+                    m_PatchListClient.DownloadFileAsync(new Uri(requestUrl), localList);
                 }
                 catch (Exception ex)
                 {
