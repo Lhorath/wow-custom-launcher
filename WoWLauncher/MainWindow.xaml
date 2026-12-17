@@ -190,6 +190,11 @@
                         <ImageBrush ImageSource="/WoWLauncher;component/images/New-Close.png" Stretch="Uniform"/>
                     </Button.Background>
                 </Button>
+                <Button x:Name="deleteNonBlizzardPatchesBtn" Style="{DynamicResource PlayBtn}" Content="CLEAN PATCHES" ToolTip="Delete Non Blizzard Patches" HorizontalAlignment="Left" Margin="634,408,0,0" VerticalAlignment="Top" Height="62" Width="152" Foreground="White" BorderBrush="{x:Null}" FontSize="16" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontWeight="Bold" Click="DeleteNonBlizzardPatches_Click">
+                    <Button.Background>
+                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
+                    </Button.Background>
+                </Button>
                 <Button x:Name="playBtn_Copy" Style="{DynamicResource PlayBtn}"  Content="DISCORD" HorizontalAlignment="Left" Margin="634,284,0,0" VerticalAlignment="Top" Height="62" Width="152" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontStretch="Normal" FontWeight="Bold" Click="DiscordButton_Click">
                     <Button.Background>
                         <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
