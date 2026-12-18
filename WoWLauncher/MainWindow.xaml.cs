@@ -210,7 +210,7 @@ namespace WoWLauncher
         // Open the WoI voting page in the user's default browser.
         private void VoteButton_Click(object? sender, RoutedEventArgs? e)
         {
-            Process.Start(new ProcessStartInfo("https://worldofimmortality.com/vote/index.php")
+            Process.Start(new ProcessStartInfo("https://worldofimmortality.com/vote")
             {
                 UseShellExecute = true
             });
