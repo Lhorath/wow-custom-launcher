@@ -139,6 +139,12 @@
                                    Foreground="#FFE5EDF5" FontFamily="Californian FB" FontSize="12" TextTrimming="CharacterEllipsis"/>
                         <TextBlock Text="Explore the Immortality (10x) and Fury (3x) realms."
                                    Foreground="#FFB9C9D8" FontFamily="Californian FB" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Foreground="#FFB9C9D8" FontFamily="Californian FB" FontSize="12" Margin="0,2,0,0">
+                            <Run Text="New Mobile Friendly Website Launched - "/>
+                            <Hyperlink NavigateUri="https://worldofimmortality.com"
+                                       RequestNavigate="Hyperlink_RequestNavigate"
+                                       Foreground="#FFE2C16F">Visit Website</Hyperlink>
+                        </TextBlock>
                     </StackPanel>
                 </Border>
                 <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="80,326,0,0" Width="525" Height="82"
