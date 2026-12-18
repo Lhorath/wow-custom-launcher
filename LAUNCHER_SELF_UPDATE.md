@@ -12,7 +12,7 @@ From the repository root, run:
 
 The script automatically:
 
-1. Reads the configured version from both publish project files (currently 2.1.0.0) and requires them to match. It does not increment the version.
+1. Reads the configured version from both publish project files (currently 2.1.1.0) and requires them to match. It does not increment the version.
 2. Publishes the main launcher as a self-contained, single-file Windows x64 executable.
 3. Publishes the temporary updater helper with the same version.
 4. Copies both EXEs into the repository-root `GOODTOGO` folder.
