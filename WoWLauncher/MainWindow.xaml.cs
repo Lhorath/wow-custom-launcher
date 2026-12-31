@@ -151,20 +151,14 @@ namespace WoWLauncher
             Dispatcher.Invoke(() => PopulateFeed(target, items, feedName));
         }
 
-        // Render up to three feed entries while preserving the existing panel styling.
+        // Render each announcement as one compact line: Title: Description ........ Read More.
         private void PopulateFeed(System.Windows.Controls.StackPanel target, List<LauncherFeedItem>? items, string feedName)
         {
             target.Children.Clear();
 
             if (items == null)
             {
-                target.Children.Add(new System.Windows.Controls.TextBlock
-                {
-                    Text = "Announcements are temporarily unavailable.",
-                    Foreground = System.Windows.Media.Brushes.LightGray,
-                    FontFamily = new System.Windows.Media.FontFamily("Californian FB"),
-                    FontSize = 12
-                });
+                target.Children.Add(CreateFeedStatusLine("Announcements are temporarily unavailable."));
                 return;
             }
 
@@ -175,65 +169,96 @@ namespace WoWLauncher
 
             if (visibleItems.Count == 0)
             {
-                target.Children.Add(new System.Windows.Controls.TextBlock
-                {
-                    Text = "No current " + (feedName == "news" ? "news" : "events") + ".",
-                    Foreground = System.Windows.Media.Brushes.LightGray,
-                    FontFamily = new System.Windows.Media.FontFamily("Californian FB"),
-                    FontSize = 12
-                });
+                target.Children.Add(CreateFeedStatusLine("No current " + (feedName == "news" ? "news" : "events") + "."));
                 return;
             }
 
             foreach (LauncherFeedItem item in visibleItems)
             {
-                var entry = new System.Windows.Controls.StackPanel
+                var row = new System.Windows.Controls.Grid
                 {
-                    Margin = new Thickness(0, 0, 0, 3)
+                    Height = 14,
+                    ClipToBounds = true
                 };
-                var title = new System.Windows.Controls.TextBlock
+                row.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition
                 {
-                    Foreground = System.Windows.Media.Brushes.White,
+                    Width = new GridLength(1, GridUnitType.Star)
+                });
+                row.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition
+                {
+                    Width = GridLength.Auto
+                });
+
+                var content = new System.Windows.Controls.TextBlock
+                {
+                    Foreground = new System.Windows.Media.SolidColorBrush(
+                        (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#FFE5EDF5")),
                     FontFamily = new System.Windows.Media.FontFamily("Californian FB"),
-                    FontSize = 12,
-                    TextTrimming = System.Windows.TextTrimming.CharacterEllipsis
+                    FontSize = 11,
+                    TextTrimming = System.Windows.TextTrimming.CharacterEllipsis,
+                    TextWrapping = System.Windows.TextWrapping.NoWrap,
+                    VerticalAlignment = VerticalAlignment.Center
                 };
+                content.Inlines.Add(new System.Windows.Documents.Run(item.Title!.Trim() + ": ")
+                {
+                    FontWeight = FontWeights.Bold,
+                    Foreground = new System.Windows.Media.SolidColorBrush(
+                        (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#FFE2C16F"))
+                });
+                if (!string.IsNullOrWhiteSpace(item.Description))
+                {
+                    content.Inlines.Add(new System.Windows.Documents.Run(item.Description.Trim())
+                    {
+                        Foreground = new System.Windows.Media.SolidColorBrush(
+                            (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#FFB9C9D8"))
+                    });
+                }
+                System.Windows.Controls.Grid.SetColumn(content, 0);
+                row.Children.Add(content);
 
                 if (Uri.TryCreate(item.Link, UriKind.Absolute, out Uri? linkUri) &&
                     (linkUri.Scheme == Uri.UriSchemeHttp || linkUri.Scheme == Uri.UriSchemeHttps))
                 {
+                    var readMore = new System.Windows.Controls.TextBlock
+                    {
+                        FontFamily = new System.Windows.Media.FontFamily("Californian FB"),
+                        FontSize = 11,
+                        TextAlignment = TextAlignment.Right,
+                        HorizontalAlignment = HorizontalAlignment.Right,
+                        VerticalAlignment = VerticalAlignment.Center,
+                        TextWrapping = System.Windows.TextWrapping.NoWrap
+                    };
                     var hyperlink = new System.Windows.Documents.Hyperlink(
-                        new System.Windows.Documents.Run(item.Title!.Trim()))
+                        new System.Windows.Documents.Run("Read More"))
                     {
                         NavigateUri = linkUri,
                         Foreground = new System.Windows.Media.SolidColorBrush(
-                            (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#FFE2C16F"))
+                            (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#FFE2C16F")),
+                        TextDecorations = null
                     };
                     hyperlink.RequestNavigate += Hyperlink_RequestNavigate;
-                    title.Inlines.Add(hyperlink);
-                }
-                else
-                {
-                    title.Text = item.Title!.Trim();
+                    readMore.Inlines.Add(hyperlink);
+                    System.Windows.Controls.Grid.SetColumn(readMore, 1);
+                    row.Children.Add(readMore);
                 }
 
-                entry.Children.Add(title);
-
-                if (!string.IsNullOrWhiteSpace(item.Description))
-                {
-                    entry.Children.Add(new System.Windows.Controls.TextBlock
-                    {
-                        Text = item.Description.Trim(),
-                        Foreground = new System.Windows.Media.SolidColorBrush(
-                            (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#FFB9C9D8")),
-                        FontFamily = new System.Windows.Media.FontFamily("Californian FB"),
-                        FontSize = 11,
-                        TextTrimming = System.Windows.TextTrimming.CharacterEllipsis
-                    });
-                }
-
-                target.Children.Add(entry);
+                target.Children.Add(row);
             }
+        }
+
+        private System.Windows.Controls.TextBlock CreateFeedStatusLine(string message)
+        {
+            return new System.Windows.Controls.TextBlock
+            {
+                Text = message,
+                Height = 14,
+                Foreground = System.Windows.Media.Brushes.LightGray,
+                FontFamily = new System.Windows.Media.FontFamily("Californian FB"),
+                FontSize = 11,
+                TextTrimming = System.Windows.TextTrimming.CharacterEllipsis,
+                TextWrapping = System.Windows.TextWrapping.NoWrap,
+                VerticalAlignment = VerticalAlignment.Center
+            };
         }
 
         // Drag window around holding mouse button
