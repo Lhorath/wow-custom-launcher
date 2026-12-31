@@ -4,6 +4,11 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Threading.Tasks;
 using System.Net;
 using System.Net.Sockets;
 using System.Reflection;
@@ -21,6 +26,38 @@ namespace WoWLauncher
     /// </summary>
     public partial class MainWindow : Window
     {
+        private const string NewsFeedUrl = "https://worldofimmortality.com/launcher/news.json";
+        private const string EventsFeedUrl = "https://worldofimmortality.com/launcher/events.json";
+        private static readonly HttpClient FeedHttpClient = new HttpClient
+        {
+            Timeout = TimeSpan.FromSeconds(5)
+        };
+        private static readonly JsonSerializerOptions FeedJsonOptions = new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        };
+
+        private sealed class LauncherFeedResponse
+        {
+            [JsonPropertyName("news")]
+            public List<LauncherFeedItem>? News { get; set; }
+
+            [JsonPropertyName("events")]
+            public List<LauncherFeedItem>? Events { get; set; }
+        }
+
+        private sealed class LauncherFeedItem
+        {
+            [JsonPropertyName("title")]
+            public string? Title { get; set; }
+
+            [JsonPropertyName("description")]
+            public string? Description { get; set; }
+
+            [JsonPropertyName("link")]
+            public string? Link { get; set; }
+        }
+
         // update controllers
         private PatchController m_Patcher;
         private UpdateController m_Updater;
@@ -31,6 +68,10 @@ namespace WoWLauncher
             InitializeComponent();
             Directory.SetCurrentDirectory(AppContext.BaseDirectory);
             playBtn.IsEnabled = false; // Disable during checks
+
+            // Load News and Events independently so either feed can fail without affecting the other.
+            _ = LoadFeedAsync("news", NewsFeedUrl, newsItemsPanel);
+            _ = LoadFeedAsync("events", EventsFeedUrl, eventsItemsPanel);
 
             m_Updater = new UpdateController(this);
             m_Patcher = new PatchController(this);
@@ -56,6 +97,133 @@ namespace WoWLauncher
 #endif
             // Begin checking for game updates
             m_Patcher.CheckPatch();
+        }
+
+        // Fetch one remote feed and fall back to its own local cache if the request fails.
+        private async Task LoadFeedAsync(string feedName, string feedUrl, System.Windows.Controls.StackPanel target)
+        {
+            string cacheDirectory = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "WorldOfImmortality", "Launcher");
+            string cachePath = Path.Combine(cacheDirectory, feedName + ".json");
+            List<LauncherFeedItem>? items = null;
+
+            try
+            {
+                string json = await FeedHttpClient.GetStringAsync(feedUrl);
+                LauncherFeedResponse? response = JsonSerializer.Deserialize<LauncherFeedResponse>(json, FeedJsonOptions);
+                items = feedName == "news" ? response?.News : response?.Events;
+
+                if (items == null)
+                    throw new InvalidDataException($"The {feedName} feed did not contain the expected array.");
+
+                Directory.CreateDirectory(cacheDirectory);
+                await File.WriteAllTextAsync(cachePath, json);
+            }
+            catch
+            {
+                // A failed request or invalid response must not prevent launcher startup.
+                try
+                {
+                    if (File.Exists(cachePath))
+                    {
+                        string cachedJson = await File.ReadAllTextAsync(cachePath);
+                        LauncherFeedResponse? cachedResponse = JsonSerializer.Deserialize<LauncherFeedResponse>(cachedJson, FeedJsonOptions);
+                        items = feedName == "news" ? cachedResponse?.News : cachedResponse?.Events;
+                    }
+                }
+                catch
+                {
+                    items = null;
+                }
+            }
+
+            Dispatcher.Invoke(() => PopulateFeed(target, items, feedName));
+        }
+
+        // Render up to three feed entries while preserving the existing panel styling.
+        private void PopulateFeed(System.Windows.Controls.StackPanel target, List<LauncherFeedItem>? items, string feedName)
+        {
+            target.Children.Clear();
+
+            if (items == null)
+            {
+                target.Children.Add(new System.Windows.Controls.TextBlock
+                {
+                    Text = "Announcements are temporarily unavailable.",
+                    Foreground = System.Windows.Media.Brushes.LightGray,
+                    FontFamily = new System.Windows.Media.FontFamily("Californian FB"),
+                    FontSize = 12
+                });
+                return;
+            }
+
+            List<LauncherFeedItem> visibleItems = items
+                .Where(item => item != null && !string.IsNullOrWhiteSpace(item.Title))
+                .Take(3)
+                .ToList();
+
+            if (visibleItems.Count == 0)
+            {
+                target.Children.Add(new System.Windows.Controls.TextBlock
+                {
+                    Text = "No current " + (feedName == "news" ? "news" : "events") + ".",
+                    Foreground = System.Windows.Media.Brushes.LightGray,
+                    FontFamily = new System.Windows.Media.FontFamily("Californian FB"),
+                    FontSize = 12
+                });
+                return;
+            }
+
+            foreach (LauncherFeedItem item in visibleItems)
+            {
+                var entry = new System.Windows.Controls.StackPanel
+                {
+                    Margin = new Thickness(0, 0, 0, 3)
+                };
+                var title = new System.Windows.Controls.TextBlock
+                {
+                    Foreground = System.Windows.Media.Brushes.White,
+                    FontFamily = new System.Windows.Media.FontFamily("Californian FB"),
+                    FontSize = 12,
+                    TextTrimming = System.Windows.TextTrimming.CharacterEllipsis
+                };
+
+                if (Uri.TryCreate(item.Link, UriKind.Absolute, out Uri? linkUri) &&
+                    (linkUri.Scheme == Uri.UriSchemeHttp || linkUri.Scheme == Uri.UriSchemeHttps))
+                {
+                    var hyperlink = new System.Windows.Documents.Hyperlink(
+                        new System.Windows.Documents.Run(item.Title!.Trim()))
+                    {
+                        NavigateUri = linkUri,
+                        Foreground = new System.Windows.Media.SolidColorBrush(
+                            (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#FFE2C16F"))
+                    };
+                    hyperlink.RequestNavigate += Hyperlink_RequestNavigate;
+                    title.Inlines.Add(hyperlink);
+                }
+                else
+                {
+                    title.Text = item.Title!.Trim();
+                }
+
+                entry.Children.Add(title);
+
+                if (!string.IsNullOrWhiteSpace(item.Description))
+                {
+                    entry.Children.Add(new System.Windows.Controls.TextBlock
+                    {
+                        Text = item.Description.Trim(),
+                        Foreground = new System.Windows.Media.SolidColorBrush(
+                            (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#FFB9C9D8")),
+                        FontFamily = new System.Windows.Media.FontFamily("Californian FB"),
+                        FontSize = 11,
+                        TextTrimming = System.Windows.TextTrimming.CharacterEllipsis
+                    });
+                }
+
+                target.Children.Add(entry);
+            }
         }
 
         // Drag window around holding mouse button
