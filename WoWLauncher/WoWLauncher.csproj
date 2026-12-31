@@ -46,6 +46,9 @@
     <None Remove="images\Indicator-Yellow.PNG" />
     <None Remove="images\eventsicon.png" />
     <None Remove="images\newsicon.png" />
+    <None Remove="images\button*.png" />
+    <None Remove="images\woiClose*.png" />
+    <None Remove="images\woiMin*.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -75,6 +78,9 @@
     <Resource Include="images\Indicator-Yellow.PNG" />
     <Resource Include="images\eventsicon.png" />
     <Resource Include="images\newsicon.png" />
+    <Resource Include="images\button*.png" />
+    <Resource Include="images\woiClose*.png" />
+    <Resource Include="images\woiMin*.png" />
   </ItemGroup>
 
   <ItemGroup>
