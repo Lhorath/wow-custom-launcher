@@ -185,11 +185,11 @@
         <!-- Scale the existing 867x639 control layout to the new background. -->
         <Viewbox Stretch="Fill" HorizontalAlignment="Left" VerticalAlignment="Top" Width="1152" Height="864">
             <Grid Width="867" Height="639">
-                <Button x:Name="playBtn" Style="{DynamicResource PlayBtn}" HorizontalAlignment="Left" Margin="635,507,0,0" VerticalAlignment="Top" Height="60" Width="160" IsDefault="True" BorderBrush="{x:Null}" Click="playBtn_Click"/>
+                <Button x:Name="playBtn" Style="{DynamicResource PlayBtn}" HorizontalAlignment="Left" Margin="635,533,0,0" VerticalAlignment="Top" Height="60" Width="160" IsDefault="True" BorderBrush="{x:Null}" Click="playBtn_Click"/>
 
                 <!-- Hardcoded News and Community panels. Additive only; existing layout and assets remain unchanged. -->
                 <!-- News and Events are independently populated from their remote JSON feeds. -->
-                <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="80,236,0,0" Width="525" Height="82"
+                <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="80,236,0,0" Width="537" Height="82"
                         Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="10,5">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -200,7 +200,7 @@
                         <StackPanel x:Name="newsItemsPanel" ClipToBounds="True"/>
                     </StackPanel>
                 </Border>
-                <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="80,326,0,0" Width="525" Height="82"
+                <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="80,326,0,0" Width="537" Height="82"
                         Background="#D9101822" BorderBrush="#806C879B" BorderThickness="1" CornerRadius="3" Padding="10,5">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -235,13 +235,13 @@
                 <Image x:Name="patchBarImage" HorizontalAlignment="Left" Height="100" Margin="60,498,0,0" VerticalAlignment="Top" Width="575" Source="/WoWLauncher;component/images/New-PatchBar.png" Visibility="Collapsed"/>
                 <TextBlock x:Name="gameUpToDateText" Text="Your Game is Up to Date" HorizontalAlignment="Left" Margin="80,517,0,0" VerticalAlignment="Top" Width="537" Height="42" Padding="0,10,0,0" Foreground="#FF4ABDE4" FontFamily="Californian FB" FontSize="22" FontWeight="Bold" TextAlignment="Center" Visibility="Collapsed"/>
 
-                <Image x:Name="communityHeader" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="616,241,0,0" Width="208" Height="47" Source="/WoWLauncher;component/images/Community.png" Stretch="Uniform" />
+                <Image x:Name="communityHeader" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="612,241,0,0" Width="206" Height="59" Source="/WoWLauncher;component/images/Community.png" Stretch="Uniform" />
                 <Label x:Name="progressInfo" Content="0% (Downloaded 0/0 MB, 0 Mb/s)" HorizontalAlignment="Left" Margin="80,564,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF4ABDE4" FontFamily="Californian FB" Visibility="Hidden"/>
                 <Button Style="{DynamicResource MinimizeBtn}" HorizontalAlignment="Left" Margin="771,25,0,0" VerticalAlignment="Top" Height="36" Width="29" BorderBrush="{x:Null}" ToolTip="Minimize" Click="Minimize_Click"/>
                 <Button Style="{DynamicResource CloseBtn}" HorizontalAlignment="Left" Margin="799,25,0,0" VerticalAlignment="Top" Height="36" Width="29" BorderBrush="{x:Null}" Click="Close_Click"/>
-                <Button x:Name="deleteNonBlizzardPatchesBtn" Style="{DynamicResource CleanBtn}" ToolTip="Delete Non Blizzard Patches" HorizontalAlignment="Left" Margin="634,408,0,0" VerticalAlignment="Top" Height="60" Width="160" BorderBrush="{x:Null}" Click="DeleteNonBlizzardPatches_Click"/>
-                <Button x:Name="playBtn_Copy" Style="{DynamicResource DiscordBtn}" HorizontalAlignment="Left" Margin="634,284,0,0" VerticalAlignment="Top" Height="60" Width="160" BorderBrush="{x:Null}" Click="DiscordButton_Click"/>
-                <Button x:Name="playBtn_Copy1" Style="{DynamicResource VoteBtn}" HorizontalAlignment="Left" Margin="634,346,0,0" VerticalAlignment="Top" Height="60" Width="160" BorderBrush="{x:Null}" Click="VoteButton_Click"/>
+                <Button x:Name="deleteNonBlizzardPatchesBtn" Style="{DynamicResource CleanBtn}" ToolTip="Delete Non Blizzard Patches" HorizontalAlignment="Left" Margin="635,413,0,0" VerticalAlignment="Top" Height="60" Width="160" BorderBrush="{x:Null}" Click="DeleteNonBlizzardPatches_Click"/>
+                <Button x:Name="playBtn_Copy" Style="{DynamicResource DiscordBtn}" HorizontalAlignment="Left" Margin="635,293,0,0" VerticalAlignment="Top" Height="60" Width="160" BorderBrush="{x:Null}" Click="DiscordButton_Click"/>
+                <Button x:Name="playBtn_Copy1" Style="{DynamicResource VoteBtn}" HorizontalAlignment="Left" Margin="635,353,0,0" VerticalAlignment="Top" Height="60" Width="160" BorderBrush="{x:Null}" Click="VoteButton_Click"/>
             </Grid>
         </Viewbox>
     </Grid>
