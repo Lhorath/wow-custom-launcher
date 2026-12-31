@@ -48,34 +48,89 @@
 
         <Style x:Key="PlayBtn" TargetType="Button">
             <Setter Property="OverridesDefaultStyle" Value="True"/>
-            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Margin" Value="0"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Name="border" BorderThickness="0" Background="{TemplateBinding Background}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
+                        <Image x:Name="buttonImage" Source="/WoWLauncher;component/images/buttonPlayNormal.png" Stretch="Fill"/>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" TargetName="border">
-                                    <Setter.Value>
-                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button-Header.png" Stretch="Fill" />
-                                    </Setter.Value>
-                                </Setter>
+                                <Setter TargetName="buttonImage" Property="Source" Value="/WoWLauncher;component/images/buttonPlayHover.png"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter Property="Background" TargetName="border">
-                                    <Setter.Value>
-                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button-Click.png" Stretch="Fill" />
-                                    </Setter.Value>
-                                </Setter>
+                                <Setter TargetName="buttonImage" Property="Source" Value="/WoWLauncher;component/images/buttonPlayClick.png"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Background" TargetName="border">
-                                    <Setter.Value>
-                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button-Disabled.png" Stretch="Fill" />
-                                    </Setter.Value>
-                                </Setter>
+                                <Setter TargetName="buttonImage" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DiscordBtn" TargetType="Button">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Image x:Name="buttonImage" Source="/WoWLauncher;component/images/buttonDiscordNormal.png" Stretch="Fill"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="buttonImage" Property="Source" Value="/WoWLauncher;component/images/buttonDiscordHover.png"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="buttonImage" Property="Source" Value="/WoWLauncher;component/images/buttonDiscordClick.png"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="buttonImage" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="VoteBtn" TargetType="Button">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Image x:Name="buttonImage" Source="/WoWLauncher;component/images/buttonVoteNormal.png" Stretch="Fill"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="buttonImage" Property="Source" Value="/WoWLauncher;component/images/buttonVoteHover.png"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="buttonImage" Property="Source" Value="/WoWLauncher;component/images/buttonVoteClick.png"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="buttonImage" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CleanBtn" TargetType="Button">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Image x:Name="buttonImage" Source="/WoWLauncher;component/images/buttonCleanNormal.png" Stretch="Fill"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="buttonImage" Property="Source" Value="/WoWLauncher;component/images/buttonCleanHover.png"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="buttonImage" Property="Source" Value="/WoWLauncher;component/images/buttonCleanClick.png"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="buttonImage" Property="Opacity" Value="0.55"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -85,27 +140,37 @@
 
         <Style x:Key="CloseBtn" TargetType="Button">
             <Setter Property="OverridesDefaultStyle" Value="True"/>
-            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Margin" Value="0"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Name="border" BorderThickness="0" Background="{TemplateBinding Background}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
+                        <Image x:Name="windowButtonImage" Source="/WoWLauncher;component/images/woiClose.png" Stretch="Uniform"/>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" TargetName="border">
-                                    <Setter.Value>
-                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Close-Hover.png" Stretch="Uniform" />
-                                    </Setter.Value>
-                                </Setter>
+                                <Setter TargetName="windowButtonImage" Property="Source" Value="/WoWLauncher;component/images/woiCloseHover.png"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter Property="Background" TargetName="border">
-                                    <Setter.Value>
-                                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Close-Click.png" Stretch="Uniform" />
-                                    </Setter.Value>
-                                </Setter>
+                                <Setter TargetName="windowButtonImage" Property="Source" Value="/WoWLauncher;component/images/woiCloseClick.png"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MinimizeBtn" TargetType="Button">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Image x:Name="windowButtonImage" Source="/WoWLauncher;component/images/woiMin.png" Stretch="Uniform"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="windowButtonImage" Property="Source" Value="/WoWLauncher;component/images/woiMinHover.png"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="windowButtonImage" Property="Source" Value="/WoWLauncher;component/images/woiMinClick.png"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -120,11 +185,7 @@
         <!-- Scale the existing 867x639 control layout to the new background. -->
         <Viewbox Stretch="Fill" HorizontalAlignment="Left" VerticalAlignment="Top" Width="1152" Height="864">
             <Grid Width="867" Height="639">
-                <Button x:Name="playBtn" Style="{DynamicResource PlayBtn}"  Content="Play" HorizontalAlignment="Left" Margin="635,507,0,0" VerticalAlignment="Top" Height="62" Width="151" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontStretch="Normal" FontWeight="Bold" Click="playBtn_Click">
-                    <Button.Background>
-                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
-                    </Button.Background>
-                </Button>
+                <Button x:Name="playBtn" Style="{DynamicResource PlayBtn}" HorizontalAlignment="Left" Margin="635,507,0,0" VerticalAlignment="Top" Height="60" Width="160" IsDefault="True" BorderBrush="{x:Null}" Click="playBtn_Click"/>
 
                 <!-- Hardcoded News and Community panels. Additive only; existing layout and assets remain unchanged. -->
                 <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="80,236,0,0" Width="525" Height="82"
@@ -191,26 +252,11 @@
 
                 <Image x:Name="communityHeader" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="616,241,0,0" Width="208" Height="47" Source="/WoWLauncher;component/images/Community.png" Stretch="Uniform" />
                 <Label x:Name="progressInfo" Content="0% (Downloaded 0/0 MB, 0 Mb/s)" HorizontalAlignment="Left" Margin="80,564,0,0" VerticalAlignment="Top" Width="537" Foreground="#FF4ABDE4" FontFamily="Californian FB" Visibility="Hidden"/>
-                <Button Style="{DynamicResource CloseBtn}" HorizontalAlignment="Left" Margin="796,22,0,0" VerticalAlignment="Top" Height="42" Width="43" Foreground="{x:Null}" BorderBrush="{x:Null}" Click="Close_Click">
-                    <Button.Background>
-                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Close.png" Stretch="Uniform"/>
-                    </Button.Background>
-                </Button>
-                <Button x:Name="deleteNonBlizzardPatchesBtn" Style="{DynamicResource PlayBtn}" Content="CLEAN PATCHES" ToolTip="Delete Non Blizzard Patches" HorizontalAlignment="Left" Margin="634,408,0,0" VerticalAlignment="Top" Height="62" Width="152" Foreground="White" BorderBrush="{x:Null}" FontSize="16" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontWeight="Bold" Click="DeleteNonBlizzardPatches_Click">
-                    <Button.Background>
-                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
-                    </Button.Background>
-                </Button>
-                <Button x:Name="playBtn_Copy" Style="{DynamicResource PlayBtn}"  Content="DISCORD" HorizontalAlignment="Left" Margin="634,284,0,0" VerticalAlignment="Top" Height="62" Width="152" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontStretch="Normal" FontWeight="Bold" Click="DiscordButton_Click">
-                    <Button.Background>
-                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
-                    </Button.Background>
-                </Button>
-                <Button x:Name="playBtn_Copy1" Style="{DynamicResource PlayBtn}"  Content="VOTE" HorizontalAlignment="Left" Margin="634,346,0,0" VerticalAlignment="Top" Height="62" Width="152" IsDefault="True" Foreground="White" BorderBrush="{x:Null}" FontSize="20" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontStretch="Normal" FontWeight="Bold" Click="VoteButton_Click">
-                    <Button.Background>
-                        <ImageBrush ImageSource="/WoWLauncher;component/images/New-Button.png" Stretch="Fill"/>
-                    </Button.Background>
-                </Button>
+                <Button Style="{DynamicResource MinimizeBtn}" HorizontalAlignment="Left" Margin="748,22,0,0" VerticalAlignment="Top" Height="43" Width="43" BorderBrush="{x:Null}" ToolTip="Minimize" Click="Minimize_Click"/>
+                <Button Style="{DynamicResource CloseBtn}" HorizontalAlignment="Left" Margin="796,22,0,0" VerticalAlignment="Top" Height="43" Width="43" BorderBrush="{x:Null}" Click="Close_Click"/>
+                <Button x:Name="deleteNonBlizzardPatchesBtn" Style="{DynamicResource CleanBtn}" ToolTip="Delete Non Blizzard Patches" HorizontalAlignment="Left" Margin="634,408,0,0" VerticalAlignment="Top" Height="60" Width="160" BorderBrush="{x:Null}" Click="DeleteNonBlizzardPatches_Click"/>
+                <Button x:Name="playBtn_Copy" Style="{DynamicResource DiscordBtn}" HorizontalAlignment="Left" Margin="634,284,0,0" VerticalAlignment="Top" Height="60" Width="160" BorderBrush="{x:Null}" Click="DiscordButton_Click"/>
+                <Button x:Name="playBtn_Copy1" Style="{DynamicResource VoteBtn}" HorizontalAlignment="Left" Margin="634,346,0,0" VerticalAlignment="Top" Height="60" Width="160" BorderBrush="{x:Null}" Click="VoteButton_Click"/>
             </Grid>
         </Viewbox>
     </Grid>
