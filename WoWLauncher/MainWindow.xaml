@@ -197,9 +197,7 @@
                             <TextBlock Text="NEWS" Foreground="#FFE2C16F" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
                         </StackPanel>
                         <Border Height="1" Background="#806C879B" Margin="0,3,0,4"/>
-                        <ScrollViewer Height="47" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                            <StackPanel x:Name="newsItemsPanel"/>
-                        </ScrollViewer>
+                        <StackPanel x:Name="newsItemsPanel" ClipToBounds="True"/>
                     </StackPanel>
                 </Border>
                 <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="80,326,0,0" Width="525" Height="82"
@@ -210,9 +208,7 @@
                             <TextBlock Text="EVENTS" Foreground="#FFE2C16F" FontFamily="/WoWLauncher;component/font/#LifeCraft" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
                         </StackPanel>
                         <Border Height="1" Background="#806C879B" Margin="0,3,0,4"/>
-                        <ScrollViewer Height="47" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                            <StackPanel x:Name="eventsItemsPanel"/>
-                        </ScrollViewer>
+                        <StackPanel x:Name="eventsItemsPanel" ClipToBounds="True"/>
                     </StackPanel>
                 </Border>
                 <StackPanel HorizontalAlignment="Left" Margin="80,418,0,0" VerticalAlignment="Top" Width="260" Height="96" Orientation="Vertical">
