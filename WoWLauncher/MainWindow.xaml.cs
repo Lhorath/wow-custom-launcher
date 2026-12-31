@@ -112,13 +112,23 @@ namespace WoWLauncher
             {
                 string json = await FeedHttpClient.GetStringAsync(feedUrl);
                 LauncherFeedResponse? response = JsonSerializer.Deserialize<LauncherFeedResponse>(json, FeedJsonOptions);
-                items = feedName == "news" ? response?.News : response?.Events;
+                List<LauncherFeedItem>? downloadedItems = feedName == "news" ? response?.News : response?.Events;
 
-                if (items == null)
+                if (downloadedItems == null)
                     throw new InvalidDataException($"The {feedName} feed did not contain the expected array.");
 
-                Directory.CreateDirectory(cacheDirectory);
-                await File.WriteAllTextAsync(cachePath, json);
+                items = downloadedItems;
+
+                // Caching is best-effort; a cache write failure must not discard fresh feed data.
+                try
+                {
+                    Directory.CreateDirectory(cacheDirectory);
+                    await File.WriteAllTextAsync(cachePath, json);
+                }
+                catch
+                {
+                    // The remote feed is still usable for this session.
+                }
             }
             catch
             {
