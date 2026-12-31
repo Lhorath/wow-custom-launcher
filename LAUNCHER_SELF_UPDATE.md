@@ -91,3 +91,19 @@ The release script generates this file automatically. To calculate the hash manu
 - Update diagnostics are written to `%TEMP%\WoILauncher-update.log`.
 
 The launcher is designed to be placed beside `Wow.exe`, as required by the existing game-launching and patching workflow. The application manifest requests `requireAdministrator`, so Windows displays a UAC consent prompt when the launcher starts. The temporary updater is launched by the elevated launcher and performs the executable replacement with the same elevated permissions.
+
+
+## Remote News and Events feeds
+
+The launcher loads these two public JSON files independently at startup:
+
+- `https://worldofimmortality.com/launcher/news.json`
+- `https://worldofimmortality.com/launcher/events.json`
+
+Upload the example files from `Feed-Examples\` to the website's public `/launcher/` directory. Keep the JSON root keys exactly as `news` and `events`, respectively. Each entry supports:
+
+- `title`: announcement or event title; clickable when a valid HTTP/HTTPS `link` is supplied.
+- `description`: short supporting text.
+- `link`: optional destination URL.
+
+The launcher displays up to three entries in each panel. It uses separate caches under the current Windows user's Local AppData folder and falls back to each feed's own cache when that feed cannot be downloaded. Each request has a five-second timeout, and feed failures do not block launcher startup.
