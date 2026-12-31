@@ -73,6 +73,12 @@ namespace WoWLauncher
                 Application.Current.Shutdown();
         }
 
+        // Minimize the launcher window.
+        private void Minimize_Click(object? sender, RoutedEventArgs? e)
+        {
+            WindowState = WindowState.Minimized;
+        }
+
         // Allow URL clicking inside the rich text block
         private void Hyperlink_RequestNavigate(object? sender, System.Windows.Navigation.RequestNavigateEventArgs? e)
         {
